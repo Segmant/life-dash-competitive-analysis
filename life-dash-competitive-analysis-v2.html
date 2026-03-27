@@ -1,0 +1,841 @@
+<!doctype html>
+<html class="h-100" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+  <meta name="description" content="Competitive Analysis v2 — Life Dash vs. The Market">
+  <meta name="HandheldFriendly" content="true">
+  <title>Life Dash — Competitive Analysis v2</title>
+  <link rel="stylesheet" href="css/theme.min.css">
+  <style>
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:300; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-300.woff2') format('woff2'),url('./fonts/inter-v12-latin-300.woff') format('woff'); }
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-500.woff2') format('woff2'),url('./fonts/inter-v12-latin-500.woff') format('woff'); }
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-700.woff2') format('woff2'),url('./fonts/inter-v12-latin-700.woff') format('woff'); }
+
+    .section-label { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#888; }
+    .section-label-light { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+
+    /* Segment cards */
+    .seg-card { border-radius:.75rem; border:1px solid #e8edf5; padding:1.5rem; height:100%; }
+    .seg-card .seg-num { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#8b1a1a; margin-bottom:.5rem; }
+    .seg-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:.5rem; }
+    .seg-card .seg-demo { font-size:.8rem; color:#666; margin-bottom:.75rem; }
+    .seg-card blockquote { border-left:3px solid #8b1a1a; padding-left:.75rem; font-size:.85rem; font-style:italic; color:#444; margin:0 0 1rem; }
+    .seg-card .seg-tag { display:inline-block; font-size:.7rem; font-weight:700; padding:.25rem .6rem; border-radius:12px; margin:.15rem; }
+    .seg-tag-high { background:#fde8e8; color:#8b1a1a; }
+    .seg-tag-med  { background:#fef3e2; color:#b7591a; }
+    .seg-tag-chn  { background:#eef4ff; color:#1a4fa3; }
+
+    /* Competitor table styles */
+    .table thead th { background:#111; color:#fff; font-size:.75rem; white-space:nowrap; }
+    .table tbody td { font-size:.8rem; vertical-align:middle; }
+    .table tbody td:first-child { font-weight:600; font-size:.8rem; }
+    .table-responsive { border-radius:.5rem; overflow:hidden; }
+    .overlap-high   { color:#27ae60; font-weight:700; font-size:.75rem; }
+    .overlap-med    { color:#f39c12; font-weight:700; font-size:.75rem; }
+    .overlap-low    { color:#aaa; font-size:.75rem; }
+    .tick  { color:#27ae60; font-weight:700; }
+    .cross { color:#ddd; }
+    .partial { color:#f39c12; font-size:.8rem; }
+    .unknown-val { color:#aaa; font-size:.75rem; }
+
+    /* Category divider rows */
+    .cat-row td { background:#111 !important; color:#fff; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.4rem .75rem !important; }
+
+    /* Strength/gap boxes */
+    .strength-box { background:#f0faf4; border:1px solid #b8e6c8; border-radius:.75rem; padding:1.5rem; }
+    .gap-box      { background:#fff5f5; border:1px solid #f5c6c6; border-radius:.75rem; padding:1.5rem; }
+    .strength-box h4 { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#27ae60; margin-bottom:.75rem; }
+    .gap-box h4      { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#c0392b; margin-bottom:.75rem; }
+
+    /* Opportunity & rec items */
+    .opp-num, .rec-num { background:#111; color:#fff; font-size:.7rem; font-weight:700; min-width:1.75rem; height:1.75rem; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:.1rem; }
+    .rec-num { min-width:2rem; height:2rem; font-size:.75rem; }
+
+    /* Threat badge */
+    .threat-critical { background:#fde8e8; color:#8b1a1a; font-size:.65rem; font-weight:700; padding:.2rem .5rem; border-radius:10px; }
+    .threat-high     { background:#fef3e2; color:#b7591a; font-size:.65rem; font-weight:700; padding:.2rem .5rem; border-radius:10px; }
+    .threat-med      { background:#eef4ff; color:#1a4fa3; font-size:.65rem; font-weight:700; padding:.2rem .5rem; border-radius:10px; }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navScroll">
+
+  <!-- NAV -->
+  <nav id="navScroll" class="navbar navbar-expand-lg navbar-light" tabindex="0">
+    <div class="container">
+      <a class="navbar-brand pe-4 fs-4" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-layers-half" viewBox="0 0 16 16"><path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/></svg>
+        <span class="ms-1 fw-bolder">Life Dash</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#segments">Segments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#direct">Direct Competitors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#indirect">Indirect</a></li>
+          <li class="nav-item"><a class="nav-link" href="#matrix">Matrix</a></li>
+          <li class="nav-item"><a class="nav-link" href="#positioning">Positioning</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gaps">Strengths &amp; Gaps</a></li>
+          <li class="nav-item"><a class="nav-link" href="#recommendations">Recommendations</a></li>
+        </ul>
+        <span class="text-body-secondary small">v2 · March 2026</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="py-vh-4 w-100 overflow-hidden bg-gray-900 text-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-8 offset-lg-2 text-center" data-aos="fade-down">
+            <p class="section-label-light">Competitive Intelligence Report · Version 2</p>
+            <h1 class="display-huge fw-bold mt-2 mb-3">Life Dash <span style="opacity:.4;">vs.</span><br><span style="opacity:.5;">The Market</span></h1>
+            <p class="lead mt-3" style="color:rgba(255,255,255,.6);">Updated with client segmentation data and full competitor list (23 direct, 7 indirect). March 2026.</p>
+          </div>
+        </div>
+        <div class="row mt-5 text-center" data-aos="fade-up">
+          <div class="col-6 col-md-3 border-end border-dark py-3">
+            <p class="display-4 fw-bold mb-1">23</p>
+            <p class="section-label-light">Direct competitors</p>
+          </div>
+          <div class="col-6 col-md-3 border-end border-dark py-3">
+            <p class="display-4 fw-bold mb-1">7</p>
+            <p class="section-label-light">Indirect competitors</p>
+          </div>
+          <div class="col-6 col-md-3 border-end border-dark py-3">
+            <p class="display-4 fw-bold mb-1">4</p>
+            <p class="section-label-light">Target segments</p>
+          </div>
+          <div class="col-6 col-md-3 py-3">
+            <p class="display-4 fw-bold mb-1">Free</p>
+            <p class="section-label-light">Life Dash pricing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER SEGMENTS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="segments">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Customer Segmentation</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">Four High-Priority Segments</h2>
+            <p class="lead text-secondary mt-3 mb-5">Each with distinct motivations, behaviours, and conversion paths. Source: Life Dash Customer Segmentation document.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+
+          <div class="col-12 col-md-6" data-aos="fade-up">
+            <div class="seg-card">
+              <p class="seg-num">Segment 1 · Highest Shareability</p>
+              <h3>Life Stage Navigators</h3>
+              <p class="seg-demo">Women · 35–55 · Perimenopause, menopause, postpartum, IVF · Multiple specialists</p>
+              <blockquote>"Her body is changing and nobody is connecting the dots for her. She's been told 'you're fine' when she knows she's not."</blockquote>
+              <p class="small mb-2"><strong>What drives her:</strong> Clarity &amp; context, consolidation across clinics, preparation for 15-min appointments.</p>
+              <p class="small mb-2"><strong>Current behaviour:</strong> Stores results in email inboxes, kitchen drawers, phone screenshots. Has never graphed a result over time.</p>
+              <p class="small mb-3"><strong>Likely reaction:</strong> <em>"Wait, I can see all of this in one place? And it's free right now?"</em> Low scepticism, high immediate value. Very likely to share — health is social currency.</p>
+              <span class="seg-tag seg-tag-high">High social sharing</span>
+              <span class="seg-tag seg-tag-chn">Meta primary</span>
+              <span class="seg-tag seg-tag-chn">Google secondary</span>
+              <span class="seg-tag seg-tag-high">Emotional creative</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="seg-card">
+              <p class="seg-num">Segment 2 · GLP-1 Growth Driver</p>
+              <h3>Prescription Trackers</h3>
+              <p class="seg-demo">Men &amp; Women · 35–65 · Statins, GLP-1s, thyroid, HRT, diabetes, antidepressants · Regular bloodwork</p>
+              <blockquote>"They get results, the doctor says 'stay the course,' and the cycle repeats. They have no longitudinal view."</blockquote>
+              <p class="small mb-2"><strong>What drives them:</strong> Medication-to-results correlation (cross-graphing is the killer feature), simplicity, price accessibility (~$100/yr is a rounding error).</p>
+              <p class="small mb-2"><strong>GLP-1 opportunity:</strong> Ozempic/Wegovy/Mounjaro users doing regular bloodwork for the first time — a new market every quarter.</p>
+              <p class="small mb-3"><strong>Likely reaction:</strong> <em>"Oh, that's smart — I should probably be doing that."</em> Moderate intent. Nudge: it's free and uploading is easy.</p>
+              <span class="seg-tag seg-tag-high">GLP-1 wave</span>
+              <span class="seg-tag seg-tag-chn">Google Search primary</span>
+              <span class="seg-tag seg-tag-chn">Meta secondary</span>
+              <span class="seg-tag seg-tag-med">Demo-led creative</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6" data-aos="fade-up">
+            <div class="seg-card">
+              <p class="seg-num">Segment 3 · Longer Funnel · High LTV</p>
+              <h3>The 40+ Wake-Up Call</h3>
+              <p class="seg-demo">Men &amp; Women · 38–52 · Generally healthy until now · First colonoscopy/mammogram/flagged metabolic panel · Often parents</p>
+              <blockquote>"For 20 years, they went to the doctor, got told they were fine, and didn't think twice. Now, seemingly overnight, there are more tests, more numbers, more things to 'keep an eye on.'"</blockquote>
+              <p class="small mb-2"><strong>What drives them:</strong> A starting framework (LD's disease-category approach is like a vaccine schedule for adults), context &amp; education, future-proofing for their children.</p>
+              <p class="small mb-2"><strong>Current behaviour:</strong> Passive health consumer. May use Apple Watch but doesn't connect it to clinical results. Records from 20s/30s effectively lost.</p>
+              <p class="small mb-3"><strong>Likely reaction:</strong> <em>"Huh, I never thought about this, but… yeah, I probably should."</em> Awareness-first. Long consideration window but high lifetime value once activated.</p>
+              <span class="seg-tag seg-tag-med">Awareness-first</span>
+              <span class="seg-tag seg-tag-chn">Meta primary</span>
+              <span class="seg-tag seg-tag-high">Intergenerational angle</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="seg-card">
+              <p class="seg-num">Segment 4 · Near-Zero Conversion Barrier</p>
+              <h3>The Newly Diagnosed</h3>
+              <p class="seg-demo">Men &amp; Women · 30–60 · Thyroid disorder, T2 diabetes, pre-diabetes, PCOS, autoimmune, cardiovascular risk · Highest emotional intensity</p>
+              <blockquote>"I knew something was wrong. My doctor said I was fine. I had to find another doctor, get my own blood tests, and figure it out myself."</blockquote>
+              <p class="small mb-2"><strong>What drives them:</strong> Immediate understanding of numbers, treatment tracking (medication vs markers over time), clinician preparation — be an informed partner, not a passive patient.</p>
+              <p class="small mb-2"><strong>Current behaviour:</strong> Frantically researching. Joining Facebook groups and Reddit. Multiple providers, each with their own portal. Previously downloaded 1–2 health apps — found them too basic or expensive.</p>
+              <p class="small mb-3"><strong>Likely reaction:</strong> <em>"This is exactly what I need."</em> Conversion near zero. Most likely to sign up and upload on day one. Most likely to mention Life Dash to their doctor — organic referral loop.</p>
+              <span class="seg-tag seg-tag-high">Highest intent</span>
+              <span class="seg-tag seg-tag-chn">Google Search dominant</span>
+              <span class="seg-tag seg-tag-chn">Meta retargeting</span>
+              <span class="seg-tag seg-tag-high">Doctor referral loop</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRECT COMPETITORS -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-light" id="direct">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Direct Competitors</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">23 Direct Competitors — Full List</h2>
+            <p class="text-secondary mt-3 mb-4">Grouped by business model. Overlap rating reflects how closely each competes with Life Dash's core offering.</p>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-up">
+            <div class="table-responsive shadow-sm">
+              <table class="table table-bordered table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th style="min-width:160px;">Name</th>
+                    <th>Overlap</th>
+                    <th style="min-width:120px;">Pricing</th>
+                    <th style="min-width:120px;">Target</th>
+                    <th style="min-width:140px;">Key Differentiator</th>
+                    <th style="min-width:120px;">Traction</th>
+                    <th>Geography</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="cat-row"><td colspan="7">— UPLOAD-FIRST PLATFORMS (closest to Life Dash) —</td></tr>
+                  <tr>
+                    <td>Healthmatters.io <span class="threat-critical ms-1">Critical</span></td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>$79/yr or $250 lifetime</td>
+                    <td>Health-conscious consumers + clinicians (Pro)</td>
+                    <td>10,000+ biomarker database; custom optimal ranges; Pro for clinicians</td>
+                    <td>Small team, family-owned (2015)</td>
+                    <td>Global (US-focused)</td>
+                  </tr>
+                  <tr>
+                    <td>Ornament <span class="threat-critical ms-1">Critical</span></td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>~$10/mo or $80/yr</td>
+                    <td>Global consumers</td>
+                    <td>4,100+ biomarkers; Gmail auto-import; Apple Health sync; family profiles; 5 languages; 1M+ downloads</td>
+                    <td><strong>1M+ downloads, 100K+ MAU</strong></td>
+                    <td>Global (Brazil, Russia, Spain, US)</td>
+                  </tr>
+                  <tr>
+                    <td>Guava Health <span class="threat-critical ms-1">Critical</span></td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>Free / $8/mo</td>
+                    <td>Chronic illness patients</td>
+                    <td>EHR sync (50,000+ US providers via MyChart/Cerner); Apple Health Connect; 20+ languages; doctor visit prep; family profiles</td>
+                    <td>Unknown (growing)</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>TrackMyLabs (beta)</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>Free</td>
+                    <td>Privacy-conscious consumers</td>
+                    <td>Completely free; anonymous; zero data retention; simple upload &amp; track</td>
+                    <td>Unknown (beta)</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>Wizey</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>Free trial; 2 reports $2.99</td>
+                    <td>Consumers + clinicians</td>
+                    <td>500+ lab test types; EHR integration; EN/ES/FR; real-time alerts</td>
+                    <td>50,000+ users</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>BloodGPT</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>Freemium</td>
+                    <td>General consumers</td>
+                    <td>AI interpretation; 100+ languages; family profiles; diet plan; B2B for labs</td>
+                    <td>Unknown (2024)</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>BloodPanel.info</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>Unknown</td>
+                    <td>General consumers</td>
+                    <td>AI optimal range analysis (200+ indicators); pattern detection; lab search by city/country</td>
+                    <td>Unknown</td>
+                    <td>Unknown</td>
+                  </tr>
+                  <tr>
+                    <td>mySmartBlood</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>$8.99/mo or $89.99/yr</td>
+                    <td>Consumers + clinicians</td>
+                    <td>ML disease prediction (400+ diseases); physician-oriented reports; multilingual</td>
+                    <td>Unknown (2016, Swiss)</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>Biomarker Health</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>Free / Freemium</td>
+                    <td>Unknown</td>
+                    <td>Mobile-first; PDF upload; supplement reminders; lighter weight</td>
+                    <td>Unknown (2024)</td>
+                    <td>Unknown</td>
+                  </tr>
+                  <tr>
+                    <td>ChatGPT Health <span class="threat-high ms-1">High Threat</span></td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>Free / $20/mo Plus</td>
+                    <td>General consumers (230M+ weekly queries)</td>
+                    <td>b.well integration (2.2M+ providers); Apple Health, MyFitnessPal, Peloton; natural language health Q&amp;A; 40M+ daily health users</td>
+                    <td><strong>230M+ weekly health queries</strong></td>
+                    <td>US (expanding)</td>
+                  </tr>
+
+                  <tr class="cat-row"><td colspan="7">— TESTING-FIRST PLATFORMS —</td></tr>
+                  <tr>
+                    <td>Function Health</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>$365/yr</td>
+                    <td>Proactive health consumers</td>
+                    <td>160+ biomarkers in 25 categories; Mark Hyman/Andrew Huberman backed; biannual testing; acquired Ezra for MRI; manual upload also supported</td>
+                    <td><strong>100K+ members, 200K+ waitlist</strong></td>
+                    <td>US only</td>
+                  </tr>
+                  <tr>
+                    <td>InsideTracker</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>$149/yr + $489+ tests</td>
+                    <td>Athletes, biohackers, health-conscious</td>
+                    <td>InnerAge biological age; DNA analysis; Garmin/Apple Health/Fitbit sync; AI action plans; sports sponsorships</td>
+                    <td>Venture-backed (est. 2009)</td>
+                    <td>US only</td>
+                  </tr>
+                  <tr>
+                    <td>SiPhox Health</td>
+                    <td><span class="overlap-med">Medium-High</span></td>
+                    <td>$125–$225/test or $145/mo</td>
+                    <td>Biohackers, at-home testing seekers</td>
+                    <td>Finger-prick at-home testing (monthly option); free 3rd-party lab upload; wearable integration; $27M+ raised</td>
+                    <td>Early stage, $27M+ raised (2020)</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>Geviti</td>
+                    <td><span class="overlap-med">Medium-High</span></td>
+                    <td>$67–$150/mo</td>
+                    <td>Biohackers, at-home testing</td>
+                    <td>100+ biomarkers; longevity coaching; custom supplement packs; Rx treatments (HRT, GLP-1); Apple Health sync</td>
+                    <td>Unknown (2021)</td>
+                    <td>US (29 states)</td>
+                  </tr>
+                  <tr>
+                    <td>Mito Health</td>
+                    <td><span class="overlap-med">Medium-High</span></td>
+                    <td>$399/test or $798/yr duo</td>
+                    <td>Longevity-focused consumers</td>
+                    <td>100+ biomarkers; biological age analysis; clinician consultation included; duo bundle; YC S24</td>
+                    <td>YC S24 batch (2023)</td>
+                    <td>US (47 states) + Singapore</td>
+                  </tr>
+                  <tr>
+                    <td>Lifeforce</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>$149/mo + $549 diagnostic</td>
+                    <td>Biohackers, longevity-focused</td>
+                    <td>At-home blood draw; 70+ biomarkers; 1:1 clinician + health coach; TRT/GLP-1 Rx; Tony Robbins + Peter Diamandis backed</td>
+                    <td>Growing (2021)</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>OneTwenty (beta)</td>
+                    <td><span class="overlap-med">Medium-High</span></td>
+                    <td>$499–$999/yr</td>
+                    <td>Biohackers</td>
+                    <td>Wearable + smart device integration; hormone optimization; concierge medicine model; quarterly labs</td>
+                    <td>Beta stage</td>
+                    <td>US (exc. Rhode Island)</td>
+                  </tr>
+                  <tr>
+                    <td>Superpower</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>~$199/yr</td>
+                    <td>Biohackers, health-conscious</td>
+                    <td>100+ lab tests bundled with platform; custom supplement/medication/peptide plan; dedicated medical team</td>
+                    <td>Unknown</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>Thorne (beta)</td>
+                    <td><span class="overlap-high">High</span></td>
+                    <td>$199–$799/panel</td>
+                    <td>Health practitioners + consumers</td>
+                    <td>4M+ existing supplement customer base; 20-min practitioner consultations; integrated supplement cross-sell; 13,000+ affiliated practitioners</td>
+                    <td><strong>4M+ Thorne supplement customers</strong></td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>Marek Health</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>$250–$2,000/panel</td>
+                    <td>Men's health, hormone optimisation</td>
+                    <td>TRT/hormone focus; 85–100+ biomarkers; physician-guided optimisation; performance-oriented</td>
+                    <td>Unknown</td>
+                    <td>US</td>
+                  </tr>
+
+                  <tr class="cat-row"><td colspan="7">— CONDITION-SPECIFIC / ADJACENT —</td></tr>
+                  <tr>
+                    <td>Ulta Lab Tests</td>
+                    <td><span class="overlap-low">Low-Medium</span></td>
+                    <td>Pay-per-test ($10–$500+)</td>
+                    <td>Self-pay consumers ordering own tests</td>
+                    <td>Direct lab test ordering without doctor; colour-coded results; progress tracking</td>
+                    <td>Unknown</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>Palette Care</td>
+                    <td><span class="overlap-low">Low-Medium</span></td>
+                    <td>Paid subscription</td>
+                    <td>Diabetes/pre-diabetes patients</td>
+                    <td>Personalised clinician coaching; diet, exercise, sleep, mood tracking; blood glucose &amp; BMI sync</td>
+                    <td>Unknown</td>
+                    <td>Unknown</td>
+                  </tr>
+                  <tr>
+                    <td>Health-e</td>
+                    <td><span class="overlap-med">Medium</span></td>
+                    <td>Free / Freemium</td>
+                    <td>India health consumers</td>
+                    <td>ABHA (India health ID) integration; ChatGPT-powered insights; vaccination records; insurance storage; family records; India market leader</td>
+                    <td>Unknown (India-focused)</td>
+                    <td>India</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDIRECT COMPETITORS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="indirect">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Indirect Competitors</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">7 Indirect / Platform Competitors</h2>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4" data-aos="fade-up">
+            <div class="table-responsive shadow-sm">
+              <table class="table table-bordered table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th style="min-width:160px;">Name</th>
+                    <th>Overlap</th>
+                    <th style="min-width:120px;">Pricing</th>
+                    <th style="min-width:120px;">Traction</th>
+                    <th style="min-width:180px;">Why Indirect</th>
+                    <th>Geography</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Apple Health / Samsung / Google Fitbit</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>Free (bundled)</td>
+                    <td><strong>1B+ iPhone users</strong></td>
+                    <td>Lifestyle/wearable focus; no deep lab analysis; no biomarker interpretation or disease framework</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>MyChart (Epic)</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>Free (via provider)</td>
+                    <td><strong>250M+ patients worldwide</strong></td>
+                    <td>Provider-locked; no independent analysis; no cross-provider synthesis; no customisation</td>
+                    <td>Global (US-dominant)</td>
+                  </tr>
+                  <tr>
+                    <td>Heads Up Health</td>
+                    <td><span class="overlap-low">Low (B2B)</span></td>
+                    <td>Enterprise pricing</td>
+                    <td>50,000+ users in 60+ countries</td>
+                    <td>Clinic-focused B2B platform; not consumer-facing; built for functional medicine practitioners</td>
+                    <td>Global (60+ countries)</td>
+                  </tr>
+                  <tr>
+                    <td>Amazon One Medical</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>$199/yr or $9/mo (Prime)</td>
+                    <td>200M+ Prime members (potential reach)</td>
+                    <td>Full-stack healthcare delivery, not a data dashboard; traditional care model; pharmacy focus</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>Google Health / Fitbit</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>Free / $9.99/mo Premium</td>
+                    <td>30M+ active Fitbit users</td>
+                    <td>Fitness/wearable tracking only; no consumer lab analysis; enterprise Cloud Healthcare API is B2B</td>
+                    <td>Global</td>
+                  </tr>
+                  <tr>
+                    <td>PicnicHealth</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>Free for patients</td>
+                    <td>Unknown</td>
+                    <td>AI medical record aggregation but clinical-trial focused; not a consumer dashboard product</td>
+                    <td>US</td>
+                  </tr>
+                  <tr>
+                    <td>OptimalDX</td>
+                    <td><span class="overlap-low">Low</span></td>
+                    <td>Practitioner subscription</td>
+                    <td>Unknown</td>
+                    <td>Practitioner-only B2B; functional blood chemistry for clinicians; not consumer-facing</td>
+                    <td>US</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE MATRIX -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-light" id="matrix">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Feature Comparison</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">Life Dash vs. Top 8 Direct Competitors</h2>
+            <p class="text-secondary mt-3 mb-4">Focused on the highest-overlap competitors most likely to be evaluated by Life Dash's target segments.</p>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-up">
+            <div class="table-responsive shadow-sm">
+              <table class="table table-bordered table-hover mb-0 small">
+                <thead>
+                  <tr>
+                    <th style="min-width:200px;">Feature</th>
+                    <th class="text-center">Life Dash</th>
+                    <th class="text-center">Healthmatters</th>
+                    <th class="text-center">Ornament</th>
+                    <th class="text-center">Guava Health</th>
+                    <th class="text-center">Function Health</th>
+                    <th class="text-center">InsideTracker</th>
+                    <th class="text-center">ChatGPT Health</th>
+                    <th class="text-center">Thorne</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Upload your own lab results</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td><td class="text-center partial">Partial</td><td class="text-center partial">Partial</td></tr>
+                  <tr><td>Disease category framework</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Biomarker trend visualisation</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center tick">✓</td></tr>
+                  <tr><td>Medication cross-graphing</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Document / file storage</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Institution-independent</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Anomaly / out-of-range flagging</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td></tr>
+                  <tr><td>Clinician sharing / export</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center partial">Partial</td><td class="text-center tick">✓</td></tr>
+                  <tr><td>Wearables / Apple Health sync</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center partial">Partial</td><td class="text-center partial">Partial</td><td class="text-center tick">✓</td><td class="text-center cross">—</td></tr>
+                  <tr><td>AI action plans / recommendations</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td></tr>
+                  <tr><td>Family / multi-profile support</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Mobile app (iOS/Android)</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center partial">iOS</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center cross">—</td></tr>
+                  <tr><td>EHR / provider portal sync</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓ (50K+ providers)</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center tick">✓ (b.well)</td><td class="text-center cross">—</td></tr>
+                  <tr><td>Lab ordering (sell tests)</td><td class="text-center cross">—</td><td class="text-center cross">—</td><td class="text-center partial">Partial</td><td class="text-center cross">—</td><td class="text-center tick">✓</td><td class="text-center tick">✓</td><td class="text-center cross">—</td><td class="text-center tick">✓</td></tr>
+                  <tr>
+                    <td><strong>Pricing</strong></td>
+                    <td class="text-center"><strong>Free</strong></td>
+                    <td class="text-center">$79/yr</td>
+                    <td class="text-center">$80/yr</td>
+                    <td class="text-center">Free/$8mo</td>
+                    <td class="text-center">$365/yr</td>
+                    <td class="text-center">$149/yr+tests</td>
+                    <td class="text-center">Free/$20mo</td>
+                    <td class="text-center">$199–799/panel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-secondary small mt-2">✓ Fully present &nbsp;·&nbsp; Partial = Limited &nbsp;·&nbsp; — = Absent &nbsp;·&nbsp; Sources: client competitor spreadsheet, March 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSITIONING (dark) -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-gray-900 text-light" id="positioning">
+      <div class="container">
+        <div class="row d-flex align-items-start">
+          <div class="col-12 col-lg-5 text-end d-flex justify-content-end" data-aos="fade">
+            <h2 class="border-bottom border-light pb-4 text-end me-5">Where does <strong>Life Dash</strong> actually sit?</h2>
+          </div>
+          <div class="col-12 col-lg-6">
+
+            <div class="border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <p class="section-label-light">The Real Competitive Threat</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">The first analysis underestimated the upload-first segment. <strong>Healthmatters.io, Ornament, and Guava Health</strong> are the closest competitors — they do exactly what Life Dash does, at comparable or lower prices, with more features (mobile app, wearables, family profiles). This is where the competitive pressure is highest.</p>
+            </div>
+
+            <div class="border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <p class="section-label-light">Where Life Dash is Genuinely Unique</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">The <strong>disease category framework</strong> (cardiovascular, metabolic, neurological, cancer, hormonal) with ranked key biomarkers is not replicated by any upload-first competitor. Combined with <strong>medication cross-graphing</strong>, this is the genuine product moat. No other free/low-cost platform does both.</p>
+            </div>
+
+            <div class="border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <p class="section-label-light">The ChatGPT Wildcard</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">ChatGPT Health (beta, 2026) integrates with 2.2M+ providers via b.well, syncs Apple Health and MyFitnessPal, and already gets 230M+ weekly health queries. At $20/mo or free tier, it's not a dashboard — but it will answer every health question Life Dash's users currently Google. This is a medium-term strategic threat, particularly for Segment 4 (Newly Diagnosed) who are frantically researching.</p>
+            </div>
+
+            <div data-aos="fade-up">
+              <p class="section-label-light">Pricing Position</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">The segmentation doc confirms Life Dash is currently free. This is a significant conversion advantage vs. Healthmatters ($79/yr) and Ornament ($80/yr) — but only if it's communicated clearly on the homepage. It currently isn't. Free + disease framework + medication tracking is a compelling combination that no competitor matches.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRENGTHS & GAPS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="gaps">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Updated Competitive Position</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">Life Dash: Strengths &amp; Gaps vs. Full Field</h2>
+          </div>
+          <div class="col-12 col-lg-5 offset-lg-1 py-4" data-aos="fade-right">
+            <div class="strength-box">
+              <h4>Strengths vs the Field</h4>
+              <ul class="mb-0">
+                <li class="mb-3"><strong>Free pricing</strong> — confirmed by segmentation doc. Unique among meaningful upload-first platforms. Healthmatters ($79/yr) and Ornament ($80/yr) both charge.</li>
+                <li class="mb-3"><strong>Disease category framework</strong> — cardiovascular, metabolic, neurological, cancer, hormonal with ranked biomarkers. Not replicated by any direct upload-first competitor.</li>
+                <li class="mb-3"><strong>Medication cross-graphing</strong> — explicitly called out as the "killer feature" for Segment 2. No competitor in the free/low-cost tier offers this.</li>
+                <li class="mb-3"><strong>Document storage</strong> — full medical file system alongside analytics. Unique in the consumer space.</li>
+                <li class="mb-3"><strong>Intergenerational vision</strong> — no competitor owns this positioning. Segment 3 (40+ Wake-Up Call) is primed for it.</li>
+                <li class="mb-0"><strong>Institution-independent</strong> — works with any clinic, lab, country. Critical for international and expat markets not served by US-only competitors.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4 offset-lg-1 py-4" data-aos="fade-left">
+            <div class="gap-box">
+              <h4>Gaps vs the Field</h4>
+              <ul class="mb-0">
+                <li class="mb-3"><strong>No mobile app</strong> — Ornament has 1M+ downloads on iOS/Android. This is the single biggest friction point for Segments 1 and 4 who are mobile-first.</li>
+                <li class="mb-3"><strong>No Apple Health / wearable sync</strong> — Ornament and Guava both have it. Segment 3 specifically uses Apple Watch but can't connect it to clinical results.</li>
+                <li class="mb-3"><strong>No AI recommendations</strong> — Ornament, Guava, Function Health, InsideTracker all provide action plans. Life Dash shows trends but doesn't advise.</li>
+                <li class="mb-3"><strong>No EHR integration</strong> — Guava Health syncs with 50,000+ US providers. For Segment 4 dealing with multiple provider portals, this is a major gap.</li>
+                <li class="mb-3"><strong>No family profiles</strong> — Ornament and Guava both support multiple profiles. Life Dash hints at intergenerational value but doesn't deliver the feature.</li>
+                <li class="mb-0"><strong>Pricing not communicated</strong> — Free is the biggest conversion lever but it's not stated on the homepage. Users assume a catch.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPPORTUNITIES (dark) -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-gray-900 text-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-down">
+            <p class="section-label-light">Market White Space</p>
+            <h2 class="fw-bold border-bottom border-light pb-4 mt-2">Underserved Opportunities — Updated</h2>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4">
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">1</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">GLP-1 Users — A New Market Every Quarter</h3>
+                <p class="mb-0" style="color:rgba(255,255,255,.65);">Ozempic/Wegovy/Mounjaro users are generating regular bloodwork for the first time. No competitor has specifically claimed this cohort with a free upload-first product. Life Dash's medication cross-graphing feature is built exactly for this use case. Creative angle: <em>"On Ozempic? Your body is changing fast. Track what's happening beyond the scale."</em></p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">2</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">International Markets — No Lab Dependency Required</h3>
+                <p class="mb-0" style="color:rgba(255,255,255,.65);">Function Health, InsideTracker, SiPhox, Geviti, Mito Health, Lifeforce — all US-only. Ornament is the only competitor with meaningful global presence (Brazil, Russia, Spain, Portugal, Germany). Life Dash's institution-independence gives it genuine global reach potential with no structural changes required.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">3</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Perimenopause / Women's Hormonal Health</h3>
+                <p class="mb-0" style="color:rgba(255,255,255,.65);">Segment 1 (Life Stage Navigators) is the highest-shareability segment with near-zero scepticism. No competitor specifically targets this cohort with an upload-first, institution-independent platform. The message resonates immediately: <em>"Stop being told you're fine when you know you're not."</em> Health is social currency in her networks — highest organic growth potential.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">4</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Newly Diagnosed — Google Search at the Moment of Crisis</h3>
+                <p class="mb-0" style="color:rgba(255,255,255,.65);">Segment 4 has near-zero conversion barrier at free. They're searching condition-specific long-tail queries ("PCOS blood test tracking", "managing diabetes results across doctors") where big competitors are not bidding — lower CPCs, higher intent. Creative barely needs to sell: <em>"Just diagnosed? Start tracking from day one."</em> Most likely to create an organic referral loop by mentioning Life Dash to their doctor.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3" data-aos="fade-up">
+              <div class="opp-num">5</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Family Health Management — No Competitor Owns It</h3>
+                <p class="mb-0" style="color:rgba(255,255,255,.65);">Ornament and Guava have family profiles but neither positions around the intergenerational health story. Life Dash already hints at this. A Family plan ("manage records for up to 5 family members") would unlock Segment 3 (parents) and create strong retention through shared utility — the highest LTV cohort.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="recommendations">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Strategic Recommendations — Updated</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">7 Priority Actions for Life Dash</h2>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4">
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">1</div>
+              <div>
+                <h3 class="h5 fw-bold">Say "Free" on the homepage — immediately</h3>
+                <p class="mb-0">The segmentation doc confirms it's free. Healthmatters charges $79/yr and Ornament charges $80/yr. "Free" is the single most powerful conversion message in this market and it's not on the homepage. Every competitor who charges creates an automatic barrier Life Dash doesn't have. Fix this before any paid acquisition.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">2</div>
+              <div>
+                <h3 class="h5 fw-bold">Lead with medication cross-graphing for Segment 2</h3>
+                <p class="mb-0">This is the killer feature the segmentation doc explicitly identifies for Prescription Trackers. Show it on the homepage. <em>"You take the meds. You do the bloodwork. But are you seeing the full picture?"</em> GLP-1 users (Ozempic/Wegovy/Mounjaro) are a fast-growing cohort generating regular bloodwork for the first time — target them specifically with Google Search (condition + medication long-tail).</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">3</div>
+              <div>
+                <h3 class="h5 fw-bold">Prioritise a mobile app — Ornament is winning on this</h3>
+                <p class="mb-0">Ornament has 1M+ downloads and 100K+ MAU largely because it's on iOS and Android. Segments 1 and 4 are mobile-first. A web-only product will always have an acquisition ceiling. iOS app (even a basic upload + view experience) should be the top product priority.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">4</div>
+              <div>
+                <h3 class="h5 fw-bold">Target perimenopause women with emotional creative on Meta</h3>
+                <p class="mb-0">Segment 1 is the highest-shareability segment with the lowest scepticism. Head: <em>"Stop being told you're fine when you know you're not."</em> Show the 15-min appointment scenario. Show the "6 portals" problem. Health is social currency in her networks — organic sharing will compound paid acquisition. Meta primary, mom groups, life-stage audiences.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">5</div>
+              <div>
+                <h3 class="h5 fw-bold">Own the Newly Diagnosed on Google Search</h3>
+                <p class="mb-0">Segment 4 has near-zero conversion friction and creates organic doctor referral loops. Big competitors (Function Health, InsideTracker) are not bidding on condition-specific long-tail queries — lower CPCs, higher intent. <em>"Just diagnosed? Start tracking from day one."</em> Condition angles: PCOS, thyroid, pre-diabetes, autoimmune. Google Search dominant for this segment.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">6</div>
+              <div>
+                <h3 class="h5 fw-bold">Add Apple Health import + family profiles to close the Ornament gap</h3>
+                <p class="mb-0">These are the two features that give Ornament (1M+ downloads) its primary product advantages. Apple Health import removes the friction of manual upload for Segment 3 (who already uses Apple Watch but can't connect it to clinical data). Family profiles unlock the intergenerational story Life Dash already hints at — and creates the Family plan upsell that drives LTV.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3" data-aos="fade-up">
+              <div class="rec-num">7</div>
+              <div>
+                <h3 class="h5 fw-bold">Add a "Prepare for my appointment" export — before ChatGPT Health scales</h3>
+                <p class="mb-0">ChatGPT Health (230M+ weekly health queries, b.well integration with 2.2M+ providers) is in beta and will answer every question Life Dash users currently Google. The defence is to own the pre-appointment workflow — something conversational AI doesn't do. A one-click export of recent results, trends, and flagged concerns formatted for a GP visit creates a habit loop and word-of-mouth that AI cannot replicate.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container small border-top">
+      <div class="row py-5 d-flex justify-content-between">
+        <div class="col-12 col-lg-3 border-end p-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-layers-half" viewBox="0 0 16 16"><path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/></svg>
+          <address class="text-secondary mt-3">
+            <strong>Competitive Analysis v2</strong><br>
+            Life Dash vs. The Market<br>
+            March 2026<br>
+            23 direct · 7 indirect · 4 segments
+          </address>
+        </div>
+        <div class="col-12 col-lg-3 border-end p-5">
+          <h3 class="h6 mb-3">Sections</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#segments">Customer Segments</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#direct">Direct Competitors</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#indirect">Indirect Competitors</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#matrix">Feature Matrix</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-3 border-end p-5">
+          <h3 class="h6 mb-3">&nbsp;</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#positioning">Positioning</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#gaps">Strengths &amp; Gaps</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#recommendations">Recommendations</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="life-dash-competitive-analysis.html">View v1 →</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-3 p-5">
+          <h3 class="h6 mb-3">Sources</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><span class="nav-link link-secondary ps-0">Life Dash Customer Segmentation.pdf</span></li>
+            <li class="nav-item"><span class="nav-link link-secondary ps-0">lifedashcompetitors_4Mar2026.xlsx</span></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="https://www.life-dash.com" target="_blank">life-dash.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container text-center py-3 small text-secondary">Competitive Analysis v2 · March 2026 · Based on client-provided segmentation and competitor data · ChatGPT Health status based on public announcements</div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script>AOS.init({ duration: 800 });</script>
+  <script>
+    let scrollpos = window.scrollY;
+    const header = document.querySelector(".navbar");
+    const header_height = header.offsetHeight;
+    window.addEventListener('scroll', function () {
+      scrollpos = window.scrollY;
+      if (scrollpos >= header_height) { header.classList.add("scrolled","shadow-sm"); }
+      else { header.classList.remove("scrolled","shadow-sm"); }
+    });
+  </script>
+</body>
+</html>
