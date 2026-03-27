@@ -1,0 +1,708 @@
+<!doctype html>
+<html class="h-100" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+  <meta name="description" content="Competitive Analysis — Life Dash vs. The Market">
+  <meta name="HandheldFriendly" content="true">
+  <title>Competitive Analysis — Life Dash</title>
+  <link rel="stylesheet" href="css/theme.min.css">
+
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+      src: local(''), url('./fonts/inter-v12-latin-300.woff2') format('woff2'), url('./fonts/inter-v12-latin-300.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: local(''), url('./fonts/inter-v12-latin-500.woff2') format('woff2'), url('./fonts/inter-v12-latin-500.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: local(''), url('./fonts/inter-v12-latin-700.woff2') format('woff2'), url('./fonts/inter-v12-latin-700.woff') format('woff');
+    }
+
+    .badge-direct   { background-color: #fde8e8; color: #c0392b; font-weight: 600; }
+    .badge-indirect { background-color: #fef3e2; color: #d35400; font-weight: 600; }
+    .tick    { color: #27ae60; font-weight: 700; }
+    .cross   { color: #ccc; }
+    .partial { color: #f39c12; font-size: .85em; }
+    .unknown { color: #aaa; font-size: .85em; }
+
+    .comp-card { border: 1px solid #e8edf5; border-radius: .75rem; }
+    .comp-card .card-header { background: #f8faff; border-bottom: 1px solid #e8edf5; border-radius: .75rem .75rem 0 0; }
+
+    .rec-num {
+      background: #111;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      min-width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opp-num {
+      background: #111;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .15rem;
+    }
+
+    .section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .table thead th { background: #111; color: #fff; white-space: nowrap; }
+    .table tbody td:first-child { font-weight: 600; }
+    .table-responsive { border-radius: .5rem; overflow: hidden; }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navScroll">
+
+  <!-- NAV -->
+  <nav id="navScroll" class="navbar navbar-expand-lg navbar-light" tabindex="0">
+    <div class="container">
+      <a class="navbar-brand pe-4 fs-4" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-layers-half" viewBox="0 0 16 16">
+          <path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/>
+        </svg>
+        <span class="ms-1 fw-bolder">Life Dash</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+          <li class="nav-item"><a class="nav-link" href="#competitors">Competitors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#matrix">Matrix</a></li>
+          <li class="nav-item"><a class="nav-link" href="#positioning">Positioning</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gaps">Strengths &amp; Gaps</a></li>
+          <li class="nav-item"><a class="nav-link" href="#opportunities">Opportunities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#recommendations">Recommendations</a></li>
+        </ul>
+        <span class="text-body-secondary small">Assessment: March 27, 2026</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="py-vh-4 w-100 overflow-hidden bg-gray-900 text-light" id="overview">
+      <div class="container">
+        <div class="row d-flex align-items-center">
+          <div class="col-12 col-lg-8 offset-lg-2 text-center" data-aos="fade-down">
+            <p class="section-label text-light" style="--bs-text-opacity:.5;">Competitive Intelligence Report</p>
+            <h1 class="display-huge fw-bold mt-2 mb-3">Life Dash <br><span style="opacity:.5;">vs. The Market</span></h1>
+            <p class="lead" style="--bs-text-opacity:.7; color:rgba(255,255,255,.65);">An independent analysis of Life Dash's competitive position in the personal health data platform space. 6 competitors. March 2026.</p>
+          </div>
+        </div>
+
+        <!-- Overview stats row -->
+        <div class="row d-flex align-items-start mt-5" data-aos="fade-up">
+          <div class="col-12 col-md-4 border-end border-dark py-4 text-center">
+            <p class="section-label text-light" style="--bs-text-opacity:.4;">Product</p>
+            <p class="mt-2" style="color:rgba(255,255,255,.75);">Centralises medical records from any provider, reveals biomarker trends, and flags health risks across 5 disease categories.</p>
+          </div>
+          <div class="col-12 col-md-4 border-end border-dark py-4 text-center">
+            <p class="section-label text-light" style="--bs-text-opacity:.4;">Target Customer</p>
+            <p class="mt-2" style="color:rgba(255,255,255,.75);">Health-conscious adults 35–65, proactive about long-term disease prevention, managing care across multiple providers or countries.</p>
+          </div>
+          <div class="col-12 col-md-4 py-4 text-center">
+            <p class="section-label text-light" style="--bs-text-opacity:.4;">Core Differentiator</p>
+            <p class="mt-2" style="color:rgba(255,255,255,.75);">Truly institution-independent — works with any clinic, lab, or country. No competitor requires nothing but your own data.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIFE DASH OVERVIEW -->
+    <div class="py-vh-3 w-100 overflow-hidden">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Life Dash — Product Detail</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">What Life Dash Actually Does</h2>
+          </div>
+          <div class="col-12 col-lg-5 offset-lg-1 py-vh-2 pt-4" data-aos="fade-right">
+            <h3 class="h5 fw-bold">Key Features</h3>
+            <ul class="mt-3">
+              <li class="mb-2"><strong>Data upload</strong> — PDF, CSV, JPEG, PNG, ZIP from any clinic or lab</li>
+              <li class="mb-2"><strong>Trend visualisation</strong> — graph multiple biomarkers simultaneously</li>
+              <li class="mb-2"><strong>Disease categories</strong> — cardiovascular, metabolic, neurological, cancer, hormonal</li>
+              <li class="mb-2"><strong>Anomaly detection</strong> — automatic flagging of out-of-range results</li>
+              <li class="mb-2"><strong>Document storage</strong> — medical file system with tagging</li>
+              <li class="mb-2"><strong>Clinician export</strong> — PDF/CSV reports to share with doctors</li>
+              <li class="mb-2"><strong>Manual entry</strong> — input data directly if no document available</li>
+            </ul>
+          </div>
+          <div class="col-12 col-lg-4 offset-lg-1 py-vh-2 pt-4" data-aos="fade-left">
+            <h3 class="h5 fw-bold">Positioning</h3>
+            <p class="mt-3">Life Dash describes itself as <mark>"the only independent, customizable platform"</mark> for centralising health data — a claim that holds up against the competitive set.</p>
+            <p>The emphasis on continuity <em>"regardless of the clinic or hospital you choose"</em> and multigenerational tracking <em>"built with your next generation in mind"</em> suggests a positioning around long-term personal health ownership rather than one-off testing.</p>
+            <h3 class="h5 fw-bold mt-4">Pricing</h3>
+            <p>Not publicly listed. <strong>This is a conversion risk</strong> — every key competitor uses a visible price anchor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETITORS -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-light" id="competitors">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-down">
+            <p class="section-label">The Competitive Set</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">6 Competitors Analysed</h2>
+          </div>
+        </div>
+
+        <!-- Row 1 -->
+        <div class="row mt-4 g-4">
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">Heads Up Health</h3>
+                <span class="badge badge-direct rounded-pill">Direct</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">AI-powered health data platform with 50+ integrations. Originally consumer-facing, now pivoted heavily toward functional medicine clinicians and concierge practices.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> Not public — enterprise/clinic</p>
+                  <p class="small mb-1"><strong>Target:</strong> Functional medicine practitioners</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> Deep integrations, $20M+ funding, AI insights, clinical-grade</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> Expensive, complex, increasingly B2B — not for self-managing patients</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">InsideTracker</h3>
+                <span class="badge badge-direct rounded-pill">Direct</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">Blood testing + personalised health optimisation. Users buy test packages and receive AI-guided action plans covering nutrition, supplements, and exercise.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> ~$0.41/day membership; tests $99–$599</p>
+                  <p class="small mb-1"><strong>Target:</strong> Performance-oriented adults, biological age optimisation</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> InnerAge score, strong brand, science credibility, action plans</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> Locks you into their lab — limited if you have your own results</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">Function Health</h3>
+                <span class="badge badge-direct rounded-pill">Direct</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">Membership providing 160+ lab tests twice per year via Quest Diagnostics, reviewed by doctors. Backed by high-profile endorsements including Andrew Huberman.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> $365/year ($1/day) — HSA/FSA eligible</p>
+                  <p class="small mb-1"><strong>Target:</strong> Proactive health consumers, comprehensive annual screening</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> Exceptional value, strong medical board, celebrity endorsements</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> US-only, requires their lab — can't import external results</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">Everlywell</h3>
+                <span class="badge badge-indirect rounded-pill">Indirect</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">At-home lab test kit company with a connected app for storing and viewing results. Mass-market distribution through Target and Walmart.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> Tests $49–$299; membership plans available</p>
+                  <p class="small mb-1"><strong>Target:</strong> Consumers wanting at-home testing without a GP</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> Brand recognition, FDA-authorised tests, mass distribution</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> Narrow biomarker range; only shows their own results — not a hub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">Gyroscope</h3>
+                <span class="badge badge-indirect rounded-pill">Indirect</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">Quantified-self dashboard aggregating data from fitness trackers, sleep apps, and lifestyle sources into a visual health story.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> Free tier; Pro ~$9.99/month</p>
+                  <p class="small mb-1"><strong>Target:</strong> Self-tracking enthusiasts, biohackers, wellness-focused tech users</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> Beautiful UI, broad lifestyle integrations (Oura, Fitbit), affordable</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> Lifestyle/activity only — limited for medical/lab data, no disease framework</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card comp-card h-100 shadow-sm">
+              <div class="card-header d-flex align-items-center justify-content-between py-3 px-4">
+                <h3 class="h6 fw-bold mb-0">Apple Health</h3>
+                <span class="badge badge-indirect rounded-pill">Indirect</span>
+              </div>
+              <div class="card-body px-4 py-3">
+                <p class="small">Built-in iOS health data aggregator with Health Records pulling medical records from connected hospitals via FHIR. Already on 1B+ devices.</p>
+                <div class="border-top pt-3 mt-2">
+                  <p class="small mb-1"><strong>Pricing:</strong> Free (built into iPhone)</p>
+                  <p class="small mb-1"><strong>Target:</strong> Mass market — anyone with an iPhone</p>
+                  <p class="small mb-1 text-success"><strong>✓ Strengths:</strong> Zero friction, 1B+ devices, strong wearable ecosystem</p>
+                  <p class="small mb-0 text-danger"><strong>✗ Gaps:</strong> No disease analysis, no anomaly flagging, no cross-provider synthesis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE MATRIX -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="matrix">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Feature Comparison</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">Life Dash vs. 6 Competitors</h2>
+          </div>
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4" data-aos="fade-up">
+            <div class="table-responsive shadow-sm">
+              <table class="table table-bordered table-hover mb-0 small">
+                <thead>
+                  <tr>
+                    <th style="min-width:200px;">Feature</th>
+                    <th class="text-center">Life Dash</th>
+                    <th class="text-center">Heads Up</th>
+                    <th class="text-center">InsideTracker</th>
+                    <th class="text-center">Function Health</th>
+                    <th class="text-center">Everlywell</th>
+                    <th class="text-center">Gyroscope</th>
+                    <th class="text-center">Apple Health</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Upload your own lab results</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center partial">Partial</td>
+                  </tr>
+                  <tr>
+                    <td>Lab ordering / testing</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>Biomarker trend visualisation</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center partial">Partial</td>
+                  </tr>
+                  <tr>
+                    <td>Disease category framework</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>Anomaly / out-of-range flagging</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>Wearables integration</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                  </tr>
+                  <tr>
+                    <td>Clinician sharing / export</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                  </tr>
+                  <tr>
+                    <td>Customisable dashboard</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>Institution-independent</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                  </tr>
+                  <tr>
+                    <td>Document / record storage</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>AI-driven action plans</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center cross">—</td>
+                  </tr>
+                  <tr>
+                    <td>Affordable consumer pricing</td>
+                    <td class="text-center unknown">?</td>
+                    <td class="text-center cross">—</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center partial">Partial</td>
+                    <td class="text-center tick">✓</td>
+                    <td class="text-center tick">Free</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-secondary small mt-2">✓ Fully present &nbsp;·&nbsp; Partial = Limited implementation &nbsp;·&nbsp; — = Absent &nbsp;·&nbsp; ? = Unknown</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSITIONING MAP (dark section) -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-gray-900 text-light" id="positioning">
+      <div class="container">
+        <div class="row d-flex align-items-start">
+          <div class="col-12 col-lg-5 text-end d-flex justify-content-end" data-aos="fade">
+            <h2 class="border-bottom border-light pb-4 text-end me-5">Where does <strong>Life Dash</strong> sit in the market?</h2>
+          </div>
+          <div class="col-12 col-lg-6 text-start">
+
+            <div class="border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <p class="section-label text-light" style="--bs-text-opacity:.4;">Quadrant: Consumer + Medical Data</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">Life Dash occupies the <strong>consumer-facing + medical/clinical data</strong> quadrant — the only independent platform there. Every other player either requires their own lab (Function Health, InsideTracker, Everlywell) or is moving up-market toward enterprise/clinical (Heads Up Health). Gyroscope and Apple Health are consumer-friendly but stay firmly in the lifestyle/activity lane.</p>
+            </div>
+
+            <div class="border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <p class="section-label text-light" style="--bs-text-opacity:.4;">Axis 1: Self-managed vs Clinician-led</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">Life Dash, Gyroscope, Apple Health → self-managed consumer end.<br>
+              Function Health, InsideTracker, Heads Up Health → guided/clinician-led end.<br>
+              Everlywell sits in the middle — consumer entry point but doctor-reviewed results.</p>
+            </div>
+
+            <div data-aos="fade-up">
+              <p class="section-label text-light" style="--bs-text-opacity:.4;">Axis 2: Lifestyle data vs Medical/Lab data</p>
+              <p class="text-light mt-2" style="--bs-text-opacity:.75;">Gyroscope and Apple Health are lifestyle-dominant. Life Dash, Heads Up Health, Function Health, and InsideTracker are firmly in the medical/lab data space. Life Dash is the only one in this quadrant that is both consumer-friendly and lab-agnostic.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRENGTHS & GAPS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="gaps">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Competitive Position</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">Life Dash: Strengths &amp; Gaps</h2>
+          </div>
+
+          <div class="col-12 col-lg-5 offset-lg-1 py-vh-2 pt-4" data-aos="fade-right">
+            <h3 class="h5 fw-bold text-success">Strengths vs the Field</h3>
+            <ul class="mt-3">
+              <li class="mb-3"><strong>True independence</strong> — works with any provider, lab, or country. No competitor requires nothing but your own data.</li>
+              <li class="mb-3"><strong>Bring-your-own-data model</strong> — the only platform built around uploading existing results rather than selling you tests.</li>
+              <li class="mb-3"><strong>Disease category framework</strong> — cardiovascular, metabolic, neurological, cancer, hormonal is more clinically coherent than competitors' biomarker lists.</li>
+              <li class="mb-3"><strong>Document storage</strong> — no other consumer platform provides a proper medical filing system alongside analytics.</li>
+              <li class="mb-3"><strong>Clinician export</strong> — bridges self-management and professional care in a concrete, actionable way.</li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-lg-4 offset-lg-1 py-vh-2 pt-4" data-aos="fade-left">
+            <h3 class="h5 fw-bold text-danger">Gaps vs the Field</h3>
+            <ul class="mt-3">
+              <li class="mb-3"><strong>No wearables integration</strong> — Gyroscope, Apple Health, Heads Up all pull data automatically. Manual upload creates friction.</li>
+              <li class="mb-3"><strong>No AI recommendations</strong> — InsideTracker, Function Health, and Heads Up all provide action plans. Life Dash shows trends but doesn't advise.</li>
+              <li class="mb-3"><strong>Pricing not visible</strong> — Function Health's "$1/day" is a proven conversion anchor. Life Dash shows nothing publicly.</li>
+              <li class="mb-3"><strong>No mobile app</strong> (unclear) — Apple Health and Gyroscope are mobile-first. Web-only limits daily engagement.</li>
+              <li class="mb-3"><strong>No social proof</strong> — Function Health has Huberman, InsideTracker has athletes. Life Dash has no visible credibility signals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPPORTUNITIES (dark section) -->
+    <div class="py-vh-3 w-100 overflow-hidden bg-gray-900 text-light" id="opportunities">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-down">
+            <p class="section-label text-light" style="--bs-text-opacity:.4;">White Space</p>
+            <h2 class="fw-bold border-bottom border-light pb-4 mt-2">Underserved Market Opportunities</h2>
+          </div>
+
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4">
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">1</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Expats &amp; Frequent Movers</h3>
+                <p class="text-light mb-0" style="--bs-text-opacity:.65;">People who have seen doctors across multiple countries have fragmented records across incompatible systems. Life Dash's institution-independence is uniquely suited here. No competitor targets this segment explicitly.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">2</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Multigenerational Family Health Management</h3>
+                <p class="text-light mb-0" style="--bs-text-opacity:.65;">Life Dash hints at this ("built with your next generation in mind"). No competitor owns "manage health records for your whole family." A Family plan would carve out a unique position vs Apple Health's individual-account model.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">3</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Patients with Chronic or Complex Conditions</h3>
+                <p class="text-light mb-0" style="--bs-text-opacity:.65;">People managing multiple conditions across multiple specialists accumulate enormous data but have no home for it. Life Dash's disease category framework is a natural fit for this underserved, high-engagement segment.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="opp-num">4</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Pre-Consultation Prep Workflow</h3>
+                <p class="text-light mb-0" style="--bs-text-opacity:.65;">Helping patients walk into appointments with a clear, organised summary of their history. No competitor explicitly owns this high-value workflow. A "Prepare for my appointment" export would drive strong word-of-mouth.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3" data-aos="fade-up">
+              <div class="opp-num">5</div>
+              <div>
+                <h3 class="h6 fw-bold text-light">Non-US Markets</h3>
+                <p class="text-light mb-0" style="--bs-text-opacity:.65;">Function Health and InsideTracker are largely US-centric. A truly international health data hub with no lab dependency has genuine global reach potential — particularly in Europe and APAC where fragmented public/private healthcare creates the same data problem Life Dash solves.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="py-vh-3 w-100 overflow-hidden" id="recommendations">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-lg-10 offset-lg-1" data-aos="fade-right">
+            <p class="section-label">Strategic Recommendations</p>
+            <h2 class="fw-bold border-bottom border-dark pb-4 mt-2">5 Actions for Life Dash</h2>
+          </div>
+
+          <div class="col-12 col-lg-10 offset-lg-1 mt-4">
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">1</div>
+              <div>
+                <h3 class="h5 fw-bold">Lead with independence as the core message</h3>
+                <p class="mb-0">The "institution-independent" positioning is genuinely unique. Every competitor ties you to their lab, clinic, or device. Life Dash should make this the headline: <mark>"Your health data — from every doctor, every lab, every country. Forever."</mark></p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">2</div>
+              <div>
+                <h3 class="h5 fw-bold">Add Apple Health / Google Fit import</h3>
+                <p class="mb-0">Manual upload is the biggest friction point. Adding passive wearable data import (even read-only from Apple Health) would dramatically improve retention and data completeness without requiring Life Dash to build a lab business.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">3</div>
+              <div>
+                <h3 class="h5 fw-bold">Publish pricing prominently</h3>
+                <p class="mb-0">Function Health's "$1/day" framing is a proven conversion tool. Life Dash needs a visible, simple price anchor on the homepage. Even if the product is free or freemium, that must be stated clearly to remove hesitation.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 border-bottom border-dark pb-4 mb-4" data-aos="fade-up">
+              <div class="rec-num">4</div>
+              <div>
+                <h3 class="h5 fw-bold">Build a Family Plan tier</h3>
+                <p class="mb-0">No competitor owns multigenerational health tracking. A Family plan (e.g. manage records for up to 5 family members) would be a differentiated upsell and create strong retention through shared utility — especially for carers managing health for elderly parents or children.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3" data-aos="fade-up">
+              <div class="rec-num">5</div>
+              <div>
+                <h3 class="h5 fw-bold">Add a "Prepare for my appointment" export</h3>
+                <p class="mb-0">A one-click, formatted summary of recent results, trends, and flagged concerns — ready to hand to a GP or specialist. This makes the clinician-sharing feature concrete and actionable, and is a natural word-of-mouth driver among the target demographic.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container small border-top">
+      <div class="row py-5 d-flex justify-content-between">
+
+        <div class="col-12 col-lg-6 col-xl-3 border-end p-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-layers-half" viewBox="0 0 16 16">
+            <path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/>
+          </svg>
+          <address class="text-secondary mt-3">
+            <strong>Competitive Analysis</strong><br>
+            Life Dash vs. The Market<br>
+            Assessment: March 27, 2026<br>
+            6 competitors analysed
+          </address>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-3 border-end p-5">
+          <h3 class="h6 mb-3">Sections</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#overview">Overview</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#competitors">Competitors</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#matrix">Feature Matrix</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#positioning">Positioning</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-3 border-end p-5">
+          <h3 class="h6 mb-3">&nbsp;</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#gaps">Strengths &amp; Gaps</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#opportunities">Opportunities</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="#recommendations">Recommendations</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-3 p-5">
+          <h3 class="h6 mb-3">Sources</h3>
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="https://www.life-dash.com" target="_blank">life-dash.com</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="https://www.headsuphealth.com" target="_blank">headsuphealth.com</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="https://www.insidetracker.com" target="_blank">insidetracker.com</a></li>
+            <li class="nav-item"><a class="nav-link link-secondary ps-0" href="https://www.functionhealth.com" target="_blank">functionhealth.com</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+    <div class="container text-center py-3 small text-secondary">
+      Competitive analysis — March 2026 &nbsp;·&nbsp; Life Dash pricing unknown at time of assessment &nbsp;·&nbsp; Gyroscope and Everlywell details based on current platform knowledge
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800 });
+  </script>
+  <script>
+    let scrollpos = window.scrollY;
+    const header = document.querySelector(".navbar");
+    const header_height = header.offsetHeight;
+    const add_class_on_scroll = () => header.classList.add("scrolled", "shadow-sm");
+    const remove_class_on_scroll = () => header.classList.remove("scrolled", "shadow-sm");
+    window.addEventListener('scroll', function () {
+      scrollpos = window.scrollY;
+      if (scrollpos >= header_height) { add_class_on_scroll(); }
+      else { remove_class_on_scroll(); }
+    });
+  </script>
+
+</body>
+</html>
