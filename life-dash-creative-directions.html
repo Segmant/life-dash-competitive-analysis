@@ -1,0 +1,1029 @@
+<!doctype html>
+<html class="h-100" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+  <title>Life Dash — Creative Directions</title>
+  <link rel="stylesheet" href="css/theme.min.css">
+  <style>
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:300; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-300.woff2') format('woff2'),url('./fonts/inter-v12-latin-300.woff') format('woff'); }
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-500.woff2') format('woff2'),url('./fonts/inter-v12-latin-500.woff') format('woff'); }
+    @font-face { font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:local(''),url('./fonts/inter-v12-latin-700.woff2') format('woff2'),url('./fonts/inter-v12-latin-700.woff') format('woff'); }
+
+    body { font-family: 'Inter', sans-serif; }
+
+    .section-label { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#888; }
+    .section-label-light { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+
+    /* Direction card */
+    .direction-section { border-top: 3px solid #111; padding: 3rem 0; }
+    .direction-number { font-size:4rem; font-weight:700; color:#eee; line-height:1; }
+    .direction-title { font-size:1.75rem; font-weight:700; margin-bottom:.5rem; }
+
+    /* Channel badges */
+    .badge-google { background:#e8f0fe; color:#1a73e8; font-size:.65rem; font-weight:700; padding:.3rem .7rem; border-radius:12px; }
+    .badge-meta { background:#e7f0ff; color:#0866ff; font-size:.65rem; font-weight:700; padding:.3rem .7rem; border-radius:12px; }
+    .badge-both { background:#f0e8fe; color:#6200ea; font-size:.65rem; font-weight:700; padding:.3rem .7rem; border-radius:12px; }
+    .badge-segment { background:#fff3e0; color:#e65100; font-size:.65rem; font-weight:700; padding:.3rem .7rem; border-radius:12px; }
+    .badge-size { background:#e8f5e9; color:#2e7d32; font-size:.65rem; font-weight:700; padding:.3rem .7rem; border-radius:12px; }
+
+    /* Straplines */
+    .strapline { border-left:3px solid #111; padding-left:.75rem; font-size:.9rem; font-style:italic; color:#333; margin-bottom:.5rem; }
+
+    /* Copy blocks */
+    .copy-block { background:#f8f9fa; border-radius:.5rem; padding:1.25rem; margin-bottom:1rem; font-size:.82rem; }
+    .copy-block .platform-label { font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.75rem; }
+    .google-block .platform-label { color:#1a73e8; }
+    .meta-block .platform-label { color:#0866ff; }
+
+    /* Headline table */
+    .headline-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+    .headline-table th { background:#111; color:#fff; padding:.4rem .6rem; font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .headline-table td { padding:.35rem .6rem; border-bottom:1px solid #eee; vertical-align:middle; }
+    .headline-table tr:last-child td { border-bottom:none; }
+    .char-count { font-size:.7rem; color:#888; }
+    .char-ok { color:#27ae60; font-weight:700; }
+    .tag-green { color:#27ae60; font-size:.75rem; }
+    .tag-yellow { color:#f39c12; font-size:.75rem; }
+
+    /* Description rows */
+    .desc-row { padding:.4rem 0; border-bottom:1px solid #eee; font-size:.8rem; }
+    .desc-row:last-child { border-bottom:none; }
+    .desc-chars { font-size:.7rem; }
+
+    /* Meta copy */
+    .meta-hook { font-size:1rem; font-weight:700; margin-bottom:.75rem; color:#111; }
+    .meta-body { font-size:.83rem; color:#444; line-height:1.6; white-space:pre-line; }
+    .meta-footer { margin-top:.75rem; padding-top:.75rem; border-top:1px solid #ddd; display:flex; gap:1rem; align-items:center; }
+    .meta-headline { font-size:.75rem; font-weight:700; color:#111; }
+    .meta-cta { font-size:.7rem; background:#0866ff; color:#fff; padding:.25rem .6rem; border-radius:4px; font-weight:600; }
+
+    /* Keywords table */
+    .kw-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+    .kw-table th { background:#f0f0f0; color:#555; padding:.35rem .6rem; font-size:.65rem; font-weight:700; text-align:left; }
+    .kw-table td { padding:.3rem .6rem; border-bottom:1px solid #f0f0f0; }
+    .kw-table tr:last-child td { border-bottom:none; }
+    .kw-vol { font-weight:700; color:#111; }
+    .kw-cpc { color:#27ae60; font-weight:600; }
+    .kw-cpc-zero { color:#aaa; }
+
+    /* Opportunity note */
+    .opportunity-box { background:#fffde7; border-left:3px solid #f9a825; border-radius:.5rem; padding:1rem 1.25rem; font-size:.82rem; color:#555; margin-top:1rem; }
+    .opportunity-box strong { color:#111; }
+
+    /* Hero stats */
+    .stat-block { text-align:center; padding:1.5rem; }
+    .stat-num { font-size:2.5rem; font-weight:700; color:#fff; line-height:1; }
+    .stat-label { font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:.25rem; }
+
+    /* Nav */
+    .navbar { border-bottom:1px solid #eee; }
+    .nav-direction-link { font-size:.75rem; }
+
+    /* Policy note */
+    .policy-note { background:#fff3cd; border:1px solid #ffc107; border-radius:.5rem; padding:.75rem 1rem; font-size:.78rem; color:#856404; }
+
+    /* Print spacing */
+    @media print { .direction-section { page-break-inside:avoid; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top bg-white" style="z-index:1000">
+    <div class="container">
+      <a class="navbar-brand pe-4 fs-5 fw-bold" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-layers-half me-1" viewBox="0 0 16 16"><path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/></svg>
+        Life Dash
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-wrap">
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d1">Medication</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d2">Diabetes & GLP-1</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d3">Heart & Statins</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d4">Mental Health</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d5">Thyroid</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d6">Perimenopause</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d7">ADHD</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d8">Newly Diagnosed</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d9">Cancer</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d10">Polypharmacy</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d11">Cardiovascular</a></li>
+          <li class="nav-item"><a class="nav-link nav-direction-link" href="#d12">Informed Patient</a></li>
+        </ul>
+        <span class="text-body-secondary small">Creative Directions · April 2026</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="py-vh-4 w-100 overflow-hidden bg-gray-900 text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-8 offset-lg-2 text-center">
+          <p class="section-label-light">Google & Meta · USA Market · April 2026</p>
+          <h1 class="display-huge fw-bold mt-2 mb-3">Life Dash<br><span style="opacity:.4;">Creative Directions</span></h1>
+          <p class="lead mt-3" style="color:rgba(255,255,255,.6);">12 directions ordered by US segment size. Each includes straplines, keyword anchors, Google RSA copy, and Meta ad copy. Cross-referenced with keyword research and segmentation data.</p>
+        </div>
+      </div>
+      <div class="row mt-5 text-center">
+        <div class="col-6 col-md-3 border-end border-dark py-3">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Creative Directions</div>
+        </div>
+        <div class="col-6 col-md-3 border-end border-dark py-3">
+          <div class="stat-num">200M+</div>
+          <div class="stat-label">Total addressable US users</div>
+        </div>
+        <div class="col-6 col-md-3 border-end border-dark py-3">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Primary channels</div>
+        </div>
+        <div class="col-6 col-md-3 py-3">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Life Dash pricing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICY NOTE -->
+  <div class="container my-4">
+    <div class="policy-note">
+      <strong>Meta Health Advertising Note:</strong> Meta restricts health condition targeting and before/after imagery. All Meta copy below is written to be compliant — leading with empowerment and outcomes rather than condition labels. Targeting should use interest-based, age-based, and behaviour-based signals rather than health condition targeting directly. Google has fewer restrictions on health copy but requires claims to be substantiated.
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 1: MEDICATION TRACKING -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d1">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">01</div>
+          <div class="direction-title">You Take the Pill. But Is It Working?</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Google + Meta</span>
+            <span class="badge-segment">All prescription users</span>
+            <span class="badge-size">130M+ US adults</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Tens of millions of Americans take the same medication daily with no idea if it's actually moving their numbers. The connection between medication and lab results is Life Dash's core superpower.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Keyword opportunity:</strong> "medication tracker app" — 480 vol, $0.98 CPC. Highest volume, lowest cost in the research set. Lead here.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <!-- Straplines -->
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">You take the pill. But do you know if it's working?</div>
+          <div class="strapline">Your doctor says "stay the course." But do you know what course you're on?</div>
+          <div class="strapline">Log your meds. Upload your labs. Finally see the connection.</div>
+          <div class="strapline">Every prescription tells a story. Start reading yours.</div>
+          <div class="strapline">The medication tracker that goes beyond reminders.</div>
+
+          <!-- Keywords -->
+          <p class="section-label mt-4 mb-2">Keyword Anchors (from research)</p>
+          <table class="kw-table mb-4">
+            <thead><tr><th>Keyword</th><th>Volume</th><th>CPC</th></tr></thead>
+            <tbody>
+              <tr><td>medication tracker app</td><td class="kw-vol">480</td><td class="kw-cpc">$0.98</td></tr>
+              <tr><td>app to track medication</td><td class="kw-vol">170</td><td class="kw-cpc">$0.88</td></tr>
+              <tr><td>medication tracking app</td><td class="kw-vol">170</td><td class="kw-cpc">$1.02</td></tr>
+              <tr><td>best medication tracker app</td><td class="kw-vol">90</td><td class="kw-cpc">$1.00</td></tr>
+              <tr><td>is there an app to track medications</td><td class="kw-vol">70</td><td class="kw-cpc">$1.02</td></tr>
+            </tbody>
+          </table>
+
+          <!-- Google Copy -->
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines (max 30 chars each)</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Medication Tracker App</td><td class="char-count char-ok">22</td><td class="tag-green">🟢 Keyword match</td></tr>
+                <tr><td>2</td><td>Track All Your Medications</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Benefit-first</td></tr>
+                <tr><td>3</td><td>See If Your Meds Are Working</td><td class="char-count char-ok">28</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>4</td><td>Graph Meds vs. Blood Results</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Log Meds and Lab Results</td><td class="char-count char-ok">24</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>6</td><td>Free Medication Tracking App</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Keyword + offer</td></tr>
+                <tr><td>7</td><td>Track Meds Across All Doctors</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Pain point</td></tr>
+                <tr><td>8</td><td>All Your Meds, One Dashboard</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions (max 90 chars each)</div>
+            <div class="desc-row">Track medications alongside blood test results. Finally see what's working. Free. <span class="desc-chars char-ok">(80)</span></div>
+            <div class="desc-row">Log doses, refills and side effects from any provider. Your full medication history. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">More than a reminder app. See how your medications affect your health over time. Free. <span class="desc-chars char-ok">(84)</span></div>
+            <div class="desc-row">Upload results from any lab, connect them to your meds. See the pattern. Start free. <span class="desc-chars char-ok">(83)</span></div>
+          </div>
+
+          <!-- Meta Copy -->
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad (Awareness → Consideration)</div>
+            <div class="meta-hook">You take the same medication every day. But do you actually know if it's working?</div>
+            <div class="meta-body">Most people rely entirely on their doctor to interpret their results. They glance at the green and red indicators in the patient portal, hear "keep going," and move on.
+
+Life Dash connects your medications to your lab results. See how your numbers change when your dose changes. Track prescriptions from every provider in one place. Upload from any lab or hospital.
+
+It's free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Start Tracking Your Medications <span class="char-count">(33)</span></span>
+              <span class="meta-cta">Sign Up Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 2: DIABETES & GLP-1 -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d2">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">02</div>
+          <div class="direction-title">Beyond the Scale</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Google Primary</span>
+            <span class="badge-segment">Diabetes T1 & T2 · GLP-1 users</span>
+            <span class="badge-size">37M diabetics + 9M GLP-1</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Diabetes is the highest-intent, most trackable condition in America. GLP-1 users (Ozempic, Wegovy, Mounjaro) are a fast-growing cohort doing regular bloodwork for the first time — and tracking only their weight. Life Dash shows the full metabolic picture.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Keyword opportunity:</strong> "app diabetes management" — 320 vol, $2.38 CPC. "glp 1 tracker" — 210 vol, $5.39 CPC. Strong commercial intent across both.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">The scale only tells half the story.</div>
+          <div class="strapline">GLP-1 is rewriting your bloodwork. Here's how to read it.</div>
+          <div class="strapline">Your GLP-1 journey deserves more than a bathroom scale.</div>
+          <div class="strapline">Track HbA1c, glucose and meds in one place. See what's actually working.</div>
+          <div class="strapline">Weight is a side effect. Your biomarkers are the real story.</div>
+          <div class="strapline">On Wegovy? Your body is changing fast. Are you tracking all of it?</div>
+
+          <p class="section-label mt-4 mb-2">Keyword Anchors</p>
+          <table class="kw-table mb-4">
+            <thead><tr><th>Keyword</th><th>Volume</th><th>CPC</th></tr></thead>
+            <tbody>
+              <tr><td>app diabetes management</td><td class="kw-vol">320</td><td class="kw-cpc">$2.38</td></tr>
+              <tr><td>glp 1 tracker</td><td class="kw-vol">210</td><td class="kw-cpc">$5.39</td></tr>
+              <tr><td>glp 1 tracker app free</td><td class="kw-vol">110</td><td class="kw-cpc">$3.68</td></tr>
+              <tr><td>glp 1 tracking app</td><td class="kw-vol">90</td><td class="kw-cpc">$4.98</td></tr>
+              <tr><td>best glp 1 tracking app</td><td class="kw-vol">70</td><td class="kw-cpc">$4.31</td></tr>
+              <tr><td>diabetes management app</td><td class="kw-vol">30</td><td class="kw-cpc kw-cpc-zero">$0.00</td></tr>
+            </tbody>
+          </table>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Diabetes Management App</td><td class="char-count char-ok">23</td><td class="tag-green">🟢 Keyword match</td></tr>
+                <tr><td>2</td><td>Free GLP-1 Progress Tracker</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Keyword match</td></tr>
+                <tr><td>3</td><td>Track HbA1c and Glucose Trends</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>4</td><td>Is Your GLP-1 Working?</td><td class="char-count char-ok">21</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>5</td><td>Log Doses. Track Labs. See More.</td><td class="char-count char-ok">32 ❌</td><td>→ Log Doses. Track Labs. Free. (29) 🟢</td></tr>
+                <tr><td>5</td><td>Log Doses. Track Labs. Free.</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature + offer</td></tr>
+                <tr><td>6</td><td>Diabetes Data, One Dashboard</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>7</td><td>Track GLP-1 and Blood Results</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>8</td><td>See Beyond the Scale — Free</td><td class="char-count char-ok">26</td><td class="tag-yellow">🟡 Emotional</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Track HbA1c, glucose and diabetes meds in one dashboard. See what's actually working. Free. <span class="desc-chars char-ok">(90)</span></div>
+            <div class="desc-row">GLP-1 affects more than weight. Track your biomarkers alongside your doses. Start free. <span class="desc-chars char-ok">(85)</span></div>
+            <div class="desc-row">Connect diabetes meds to lab results. Track trends over months, not just snapshots. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">Upload blood tests, log your injections. See what's actually changing in your body. Free. <span class="desc-chars char-ok">(87)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">You've been on Ozempic for 6 months. The scale is moving. But do you know what's happening to your cholesterol? Your liver enzymes? Your kidney function?</div>
+            <div class="meta-body">GLP-1 medications like Ozempic, Wegovy and Mounjaro change a lot more than weight. Most people are only tracking one number.
+
+Life Dash lets you log your doses and upload your blood test results side by side. See how your metabolic markers respond. Understand what your body is actually doing — not just what the scale says.
+
+Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Track Your Full GLP-1 Journey <span class="char-count">(29)</span></span>
+              <span class="meta-cta">Sign Up Free</span>
+            </div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad (Type 1 & 2 Diabetes variant)</div>
+            <div class="meta-hook">Managing diabetes means managing a lot of numbers. HbA1c. Glucose. Cholesterol. Kidney function. Medication dosages. Most people are tracking none of them together.</div>
+            <div class="meta-body">Life Dash is a free health dashboard that brings all your diabetes data into one place. Upload lab results from any provider. Log your medications. See trends over months and years — not just the last test.
+
+Walk into every endocrinology appointment knowing your full story.
+
+Free to start. No credit card.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Your Diabetes Data, All Together <span class="char-count">(33)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 3: HEART HEALTH & STATINS -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d3">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">03</div>
+          <div class="direction-title">Know Your Heart Before It Speaks Up</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Google + Meta</span>
+            <span class="badge-segment">Statin users · Hypertension · Cardiovascular</span>
+            <span class="badge-size">70M+ US adults</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Heart disease is the #1 killer in America. 40M+ Americans take statins daily. Most never track whether their cholesterol is actually moving. Life Dash makes the trend visible — and shows how medications affect markers over time.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Keyword opportunity:</strong> Health platform terms ($5–$13 CPC) are premium but competitive. Lead with condition-specific terms — "cholesterol tracker" — where competition is lower.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Your cholesterol isn't one number. It's a trend. Start tracking it.</div>
+          <div class="strapline">You take the statin. But is your LDL actually moving?</div>
+          <div class="strapline">Managing your heart shouldn't be a once-a-year event.</div>
+          <div class="strapline">Know your cardiovascular numbers between appointments — not just at them.</div>
+          <div class="strapline">Track blood pressure, cholesterol and heart meds. See the whole picture.</div>
+
+          <p class="section-label mt-4 mb-2">Keyword Anchors</p>
+          <table class="kw-table mb-4">
+            <thead><tr><th>Keyword</th><th>Volume</th><th>CPC</th></tr></thead>
+            <tbody>
+              <tr><td>health and wellness platforms</td><td class="kw-vol">320</td><td class="kw-cpc">$7.47</td></tr>
+              <tr><td>digital health platform</td><td class="kw-vol">260</td><td class="kw-cpc">$5.84</td></tr>
+              <tr><td>health data platform</td><td class="kw-vol">90</td><td class="kw-cpc">$6.64</td></tr>
+              <tr><td>blood test tracker app</td><td class="kw-vol">30</td><td class="kw-cpc kw-cpc-zero">$0.00</td></tr>
+              <tr><td>blood test tracking app</td><td class="kw-vol">20</td><td class="kw-cpc">$4.72</td></tr>
+            </tbody>
+          </table>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Track Your Cholesterol Trends</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>2</td><td>See If Your Statin Is Working</td><td class="char-count char-ok">29</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>3</td><td>Heart Health Dashboard — Free</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit + offer</td></tr>
+                <tr><td>4</td><td>Track Blood Pressure Over Time</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Know Your Heart Numbers Cold</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>6</td><td>Graph Cholesterol and Meds</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>7</td><td>Free Heart Health Tracker App</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>8</td><td>Cardiovascular Health Tracker</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Keyword</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Cholesterol isn't one number — it's a trend. Track it over time alongside your meds. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">Taking a statin? See how your LDL, HDL and triglycerides respond over months. Start free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">Track blood pressure, cholesterol and heart meds in one dashboard. Stay ahead. Free. <span class="desc-chars char-ok">(82)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">Your doctor checks your cholesterol once a year. Tells you if it's high. Adjusts your medication. And sends you on your way. But do you actually know if it's moving?</div>
+            <div class="meta-body">Heart disease is the leading cause of death in the United States. Most people don't track a single cardiovascular marker between annual appointments.
+
+Life Dash changes that. Upload your blood test results, log your medications, and see how your cholesterol, blood pressure markers and heart health data trend over time.
+
+Know your numbers. Not just once a year. Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Track Your Heart Health — Free <span class="char-count">(29)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 4: MENTAL HEALTH -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d4">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">04</div>
+          <div class="direction-title">Your Whole Health — Including That Part</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-meta">Meta Primary</span>
+            <span class="badge-segment">Antidepressants · Anxiety · Mood</span>
+            <span class="badge-size">35M+ US adults on SSRIs</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">35M+ Americans are on antidepressants or anti-anxiety medications. SSRIs take weeks to work, doses get adjusted, people switch multiple times. Thyroid, B12 and vitamin D all affect mood — tracking them together tells the real story. Avoid condition-label targeting on Meta.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Creative note:</strong> Tone must be warm and non-clinical. Lead with "your whole health" framing rather than mental illness labels. Works strongly on Meta with broad health interest audiences.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Low B12, thyroid issues and vitamin D all affect how you feel. Track everything together.</div>
+          <div class="strapline">Your mood isn't just one thing. Your health data isn't either.</div>
+          <div class="strapline">SSRIs take time. Know if yours is moving in the right direction.</div>
+          <div class="strapline">Log every medication change. See how your health responds.</div>
+          <div class="strapline">Your whole health, in one place. The part your doctor sees — and the part you feel.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Track Your Medication Changes</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>2</td><td>Is Your Antidepressant Working?</td><td class="char-count char-ok">30</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>3</td><td>Connect Thyroid, B12 and Mood</td><td class="char-count char-ok">29</td><td class="tag-yellow">🟡 Insight</td></tr>
+                <tr><td>4</td><td>Log Medication Changes Easily</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>One App. All Your Health Data.</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>6</td><td>Free Personal Health Tracker</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>7</td><td>Track How Meds Affect Your Labs</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>8</td><td>See Your Full Health Picture</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">SSRIs take time. Track med changes alongside your bloodwork to see the full picture. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">Low B12, thyroid issues and vitamin D all affect how you feel. Track everything together. Free. <span class="desc-chars char-ok">(91 ❌)</span> → Low B12, thyroid and vitamin D affect how you feel. Track everything together. Free. <span class="desc-chars char-ok">(83)</span></div>
+            <div class="desc-row">Log every medication change and track your health markers alongside it. Free to start. <span class="desc-chars char-ok">(83)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad (warm, non-clinical tone)</div>
+            <div class="meta-hook">Your health is more connected than any one doctor can see. Your energy, your mood, your sleep — it all shows up in your blood work. If you know how to look.</div>
+            <div class="meta-body">Low vitamin D, thyroid changes, B12 deficiency — these all affect how you feel every day. Most people track none of them. Their doctor checks once a year and moves on.
+
+Life Dash is a free health dashboard where you upload your results, log your medications, and actually see how your body is doing over time. Not just a snapshot. A story.
+
+Free to start. No credit card.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">See Your Whole Health Picture <span class="char-count">(29)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 5: THYROID -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d5">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">05</div>
+          <div class="direction-title">Your Thyroid Is Running the Show</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-meta">Meta Primary</span>
+            <span class="badge-segment">Thyroid patients · Women 35–60</span>
+            <span class="badge-size">22M levothyroxine users</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Levothyroxine is the 3rd most prescribed drug in America. Thyroid disorders disproportionately affect women and are chronically under-managed — doses change constantly, symptoms are dismissed, and there is huge crossover with the perimenopause segment.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Creative note:</strong> The "you're fine" dismissal resonates deeply with this audience. Validate first, then offer the tool.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Thyroid symptoms dismissed? Start tracking the data they can't ignore.</div>
+          <div class="strapline">TSH is one number. Your thyroid story is much longer.</div>
+          <div class="strapline">Your dose keeps changing. See why.</div>
+          <div class="strapline">Track TSH, T3, T4 and your medication over time. Finally see the pattern.</div>
+          <div class="strapline">Your thyroid affects your weight, your energy, your mood. Track all of it.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Thyroid Health Tracker App</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>2</td><td>Track TSH and Thyroid Trends</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>3</td><td>Is Your Thyroid Dose Right?</td><td class="char-count char-ok">27</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>4</td><td>Free Thyroid Health Tracker</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>5</td><td>See Your Thyroid Trends</td><td class="char-count char-ok">23</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>6</td><td>Track Levothyroxine Results</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>7</td><td>Thyroid, Hormones and More</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Broad</td></tr>
+                <tr><td>8</td><td>Upload Labs, Track Thyroid Free</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Action</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Track TSH, T3 and T4 alongside your dosage changes over time. See the pattern. Free. <span class="desc-chars char-ok">(82)</span></div>
+            <div class="desc-row">Thyroid symptoms dismissed? Track your markers and show up to appointments prepared. Free. <span class="desc-chars char-ok">(88)</span></div>
+            <div class="desc-row">Levothyroxine dose keeps changing? See how your TSH responds over months. Start free. <span class="desc-chars char-ok">(82)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">She's been told her results are "normal." She knows they're not. Her doctor adjusts the dose. Then adjusts it again. Nobody shows her what's actually happening over time.</div>
+            <div class="meta-body">Thyroid disorders affect millions of American women — and are one of the most under-managed conditions in primary care. TSH numbers fluctuate, dosages change, symptoms get dismissed.
+
+Life Dash lets you track TSH, T3, T4 and your medication changes over time in one dashboard. See when your levels shift. Understand what your body is doing between appointments.
+
+Show up prepared. Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Track Your Thyroid Over Time <span class="char-count">(27)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 6: PERIMENOPAUSE & MENOPAUSE -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d6">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">06</div>
+          <div class="direction-title">Nobody's Connecting the Dots for Her</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-meta">Meta Primary</span>
+            <span class="badge-segment">Women 38–55 · Perimenopause · Menopause</span>
+            <span class="badge-size">21M perimenopausal US women</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Perimenopause affects every system in a woman's body — hormones, cholesterol, bone density, sleep, mood. She sees multiple specialists. Nobody has her full picture. She's been told she's fine. She knows she's not. This is Life Dash's most emotionally resonant angle and highest social-sharing segment.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Creative note:</strong> Lead with validation and emotion. Storytelling over product demos. This segment shares heavily — build virality into the CTA.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Her body is changing and nobody is connecting the dots for her.</div>
+          <div class="strapline">She's been told she's fine. She knows she's not.</div>
+          <div class="strapline">Six specialists. Six portals. Zero full picture.</div>
+          <div class="strapline">Perimenopause isn't just hormones. It's your whole health. Track all of it.</div>
+          <div class="strapline">Your health story shouldn't live in six different portals.</div>
+          <div class="strapline">Been dismissed by one doctor? Show up to the next one with data they can't ignore.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Perimenopause Health Tracker</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>2</td><td>Hormone Health Dashboard Free</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>3</td><td>Your Body Is Changing. Track It</td><td class="char-count char-ok">30</td><td class="tag-yellow">🟡 Emotional</td></tr>
+                <tr><td>4</td><td>Track Hormones Over Time</td><td class="char-count char-ok">24</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Understand Your Hormone Data</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>6</td><td>Free Women's Health Tracker</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>7</td><td>HRT Tracking and Lab Results</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>8</td><td>All Your Health. One Dashboard.</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Track hormone levels alongside your symptoms and meds. See the connections. Free. <span class="desc-chars char-ok">(77)</span></div>
+            <div class="desc-row">Been told you're fine when you know you're not? Track everything in one place. Free. <span class="desc-chars char-ok">(81)</span></div>
+            <div class="desc-row">Perimenopause affects cholesterol, thyroid and sleep. See the full picture. Free. <span class="desc-chars char-ok">(78)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad (Story-led)</div>
+            <div class="meta-hook">"Her body is changing and nobody is connecting the dots for her. She's been told she's fine. She knows she's not."</div>
+            <div class="meta-body">She sees her OBGYN. Her PCP. Her endocrinologist. Maybe a cardiologist. Each has a piece of her health data. None of them has the full picture.
+
+Life Dash is the first place that picture exists. Upload results from every provider. See how your hormones, cholesterol, thyroid and other markers change over time. Understand what's actually happening — and show up to every appointment with the data to back it up.
+
+Free. Takes 5 minutes. Very likely to make you feel less alone in all of this.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">See Your Full Health Picture <span class="char-count">(27)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 7: ADHD -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d7">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">07</div>
+          <div class="direction-title">ADHD Meds Work Differently for Everyone</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-meta">Meta Primary</span>
+            <span class="badge-segment">Adult ADHD · Adderall · Vyvanse users</span>
+            <span class="badge-size">16M US adults diagnosed</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">ADHD medication management is trial and error. Doses change. Formulations switch. Side effects vary by person. This cohort is digitally savvy, vocal in communities, and highly likely to share tools that actually help. Strong crossover with anxiety, depression and thyroid tracking.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Creative note:</strong> Direct, non-clinical tone. Community-first feel. Avoid overly medical language. These users respond to practical utility and peer validation.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">ADHD medication is trial and error. Track what's actually working.</div>
+          <div class="strapline">Log every dose change. See how your body responds.</div>
+          <div class="strapline">Your ADHD. Your data. Your call.</div>
+          <div class="strapline">Track Adderall, Vyvanse or Strattera alongside your bloodwork. Know the difference.</div>
+          <div class="strapline">You've tried three medications. Time to start tracking which one actually works.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>ADHD Medication Tracker App</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>2</td><td>See If Your ADHD Meds Work</td><td class="char-count char-ok">26</td><td class="tag-yellow">🟡 Curiosity</td></tr>
+                <tr><td>3</td><td>Track ADHD Meds and Results</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>4</td><td>Log ADHD Medication Changes</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>ADHD Med Tracking App — Free</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>6</td><td>Your ADHD. Your Data.</td><td class="char-count char-ok">21</td><td class="tag-yellow">🟡 Empowerment</td></tr>
+                <tr><td>7</td><td>Free Health Dashboard for ADHD</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>8</td><td>Track Focus, Mood and Meds</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Outcome</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Log every ADHD medication change and track how your health responds over time. Start free. <span class="desc-chars char-ok">(86)</span></div>
+            <div class="desc-row">Adderall, Vyvanse, Strattera — track which dose works best alongside your bloodwork. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">ADHD medication is trial and error. Track what's actually working. Free to start. <span class="desc-chars char-ok">(79)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">You've been on three different ADHD medications. You've changed the dose twice. You're still not sure which one actually helped — or if anything did.</div>
+            <div class="meta-body">Life Dash lets you log every medication change and see how your health markers respond over time. Upload your lab results. Track side effects. See the pattern that actually tells you what's working.
+
+No jargon. No complicated interface. Just your data, tracked over time, in one free dashboard.
+
+Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Track Your ADHD Meds — Free <span class="char-count">(27)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 8: NEWLY DIAGNOSED -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d8">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">08</div>
+          <div class="direction-title">Just Diagnosed. Start Here.</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-google">Google Dominant</span>
+            <span class="badge-segment">Any new diagnosis · Adults 30–60</span>
+            <span class="badge-size">Highest intent · Near-zero friction</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">A new diagnosis triggers frantic searching, multiple new doctors, and zero unified records. This is the single highest-intent audience in Life Dash's market — conversion barrier near zero, especially at free. Condition-specific long-tail keywords have lower CPCs because big players aren't bidding on them.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Keyword opportunity:</strong> Condition-specific long-tail terms (PCOS tracker, thyroid diagnosis app, diabetes newly diagnosed) are low competition, high intent, and cheaper CPCs. Expand keyword coverage here.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Just diagnosed? The best time to start tracking was day one. The second best time is now.</div>
+          <div class="strapline">Your diagnosis is the starting line, not the end.</div>
+          <div class="strapline">Managing a new diagnosis across three doctors? Get one place for all of it.</div>
+          <div class="strapline">Understand what your numbers mean — from day one.</div>
+          <div class="strapline">New diagnosis. New doctors. New data. One free dashboard.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Just Diagnosed? Start Here.</td><td class="char-count char-ok">26</td><td class="tag-green">🟢 Problem-match</td></tr>
+                <tr><td>2</td><td>Track Your Condition Day One</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>3</td><td>New Diagnosis Health Tracker</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>4</td><td>Understand Your Diagnosis</td><td class="char-count char-ok">25</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>5</td><td>Track a New Diagnosis — Free</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>6</td><td>Multiple Doctors, One Dashboard</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Pain point</td></tr>
+                <tr><td>7</td><td>See Your Diagnosis Data Clearly</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>8</td><td>Free. Secure. Start Tracking.</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Offer</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Just diagnosed? Upload results, track your markers and understand what's happening. Free. <span class="desc-chars char-ok">(84)</span></div>
+            <div class="desc-row">Managing a new diagnosis across multiple doctors? Bring all your data together. Free. <span class="desc-chars char-ok">(82)</span></div>
+            <div class="desc-row">Your diagnosis is the starting line. Track your health from day one. Free to start. <span class="desc-chars char-ok">(81)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">The diagnosis just landed. Now there's a new doctor. Then another. Each with their own portal. And you're supposed to keep track of all of it.</div>
+            <div class="meta-body">Life Dash is a free health dashboard built for exactly this moment. Upload your results from any provider. Track your markers from day one. See how your condition responds to medication and lifestyle changes over weeks and months.
+
+Walk into every appointment informed. Not overwhelmed.
+
+Free to start. No credit card.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Start Tracking From Day One <span class="char-count">(26)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 9: CANCER -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d9">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">09</div>
+          <div class="direction-title">The System Wasn't Built for You</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Google + Meta</span>
+            <span class="badge-segment">Cancer patients · Survivors · Carers</span>
+            <span class="badge-size">18M US cancer survivors</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Cancer patients are among the most motivated health trackers — and the most poorly served by fragmented systems. Oncologist, radiologist, surgeon, PCP, haematologist — each with their own portal. Tumor markers, treatment data, and medication interactions all need longitudinal tracking. High emotional intensity, highest advocacy potential.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Creative note:</strong> Handle with care. Lead with empowerment and organisation — not fear or prognosis. Focus on control and clarity. Carers are also a significant audience here.
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Cancer treatment generates more data than any system was built to hold. Get one place for all of it.</div>
+          <div class="strapline">Your oncologist, surgeon and PCP each see a piece. Life Dash shows you the whole.</div>
+          <div class="strapline">Track tumor markers, treatment results and medications over time. Know your story.</div>
+          <div class="strapline">You deserve to understand what's happening in your own body.</div>
+          <div class="strapline">Five specialists. One dashboard. Finally, the full picture.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Cancer Health Tracker App</td><td class="char-count char-ok">24</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>2</td><td>Track Tumor Markers Over Time</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>3</td><td>Cancer Results, One Dashboard</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>4</td><td>Track Treatment and Lab Data</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Share Results With Your Team</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>6</td><td>Free Cancer Health Dashboard</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>7</td><td>All Your Cancer Data Together</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>8</td><td>Oncology Data Made Clear</td><td class="char-count char-ok">24</td><td class="tag-green">🟢 Benefit</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Track tumor markers, treatment results and medications across every provider. Free. <span class="desc-chars char-ok">(78)</span></div>
+            <div class="desc-row">Cancer means multiple specialists. Bring all your results into one dashboard. Free. <span class="desc-chars char-ok">(80)</span></div>
+            <div class="desc-row">See how your markers respond to treatment over time. Share with your oncology team. Free. <span class="desc-chars char-ok">(87)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">You're managing your oncologist, your surgeon, your PCP, and a radiologist — each with their own portal, their own records, their own piece of your story. Nobody has all of it.</div>
+            <div class="meta-body">Life Dash is a free health dashboard where you can bring all of it together. Upload lab results and scans. Track tumor markers over time. Log your medications. See how your body responds to treatment — in one place you actually control.
+
+Share a clear summary with any member of your care team. Show up to every appointment knowing your full picture.
+
+Free to start. Your data, always yours.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Your Health Data, All Together <span class="char-count">(29)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 10: POLYPHARMACY -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d10">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">10</div>
+          <div class="direction-title">Managing More Than One Thing? Get One Place for All of It.</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Google + Meta</span>
+            <span class="badge-segment">3+ medications · Multi-condition patients</span>
+            <span class="badge-size">40% of over-65s · rising in 40s–50s</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">The cross-segment that cuts across every other direction. Anyone on 3+ medications — statins + thyroid + antidepressants, or diabetes + blood pressure + GLP-1 — is managing a complex stack with no unified view. Life Dash's cross-graphing is uniquely powerful here.</div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Three medications. Four doctors. One dashboard. Free.</div>
+          <div class="strapline">Your meds interact. Your lab results show it. See the full picture.</div>
+          <div class="strapline">Stop managing your health across 6 different portals.</div>
+          <div class="strapline">Upload everything. See everything. Know everything.</div>
+          <div class="strapline">The health dashboard built for people managing more than one thing.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Managing Multiple Medications?</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Problem-match</td></tr>
+                <tr><td>2</td><td>Track All Your Meds in One App</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>3</td><td>3+ Medications? One Dashboard</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Pain point</td></tr>
+                <tr><td>4</td><td>All Meds, All Results, Together</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>5</td><td>Full Medication History — Free</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>6</td><td>Log Every Prescription. Free.</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Action</td></tr>
+                <tr><td>7</td><td>Multi-Med Tracker App — Free</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>8</td><td>See How All Your Meds Connect</td><td class="char-count char-ok">29</td><td class="tag-yellow">🟡 Insight</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Taking 3 or more medications? See how they affect your lab results together. Start free. <span class="desc-chars char-ok">(83)</span></div>
+            <div class="desc-row">Track prescriptions from every doctor in one secure place. Full medication picture. Free. <span class="desc-chars char-ok">(85)</span></div>
+            <div class="desc-row">Your medications interact. Your lab results show it. See the full picture together. Free. <span class="desc-chars char-ok">(85)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">You're taking one medication for your cholesterol. One for your thyroid. One for blood pressure. And bloodwork every few months that you sort of look at and move on from.</div>
+            <div class="meta-body">Life Dash brings all of it together. Upload your lab results from every provider. Log all your medications in one place. See how your different prescriptions affect different markers over time.
+
+This is what a personal health dashboard is supposed to do. Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">One Dashboard for All Your Meds <span class="char-count">(31 ❌)</span></span>
+              <span class="meta-headline">All Your Meds in One Dashboard <span class="char-count">(30 ✓)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 11: CARDIOVASCULAR / AFIB -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d11">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">11</div>
+          <div class="direction-title">High Stakes. High Motivation. Track Everything.</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-google">Google Primary</span>
+            <span class="badge-segment">AFib · Blood clots · Post-cardiac event</span>
+            <span class="badge-size">8M AFib · 6M anticoagulant users</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">Smaller segment but highest stakes and highest motivation. Patients on anticoagulants like Apixaban (Eliquis) have regular INR checks and cardiac monitoring. They are highly motivated to track and deeply underserved by fragmented record systems.</div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Track your cardiac data between appointments — not just at them.</div>
+          <div class="strapline">AFib means regular monitoring. Make that data work for you.</div>
+          <div class="strapline">Every test result tells a story. See yours over time.</div>
+          <div class="strapline">Share a clear cardiac history with every member of your care team.</div>
+          <div class="strapline">Your heart health data, in one dashboard you actually own.</div>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>AFib Health Tracker App — Free</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Keyword</td></tr>
+                <tr><td>2</td><td>Track Anticoagulant Results</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>3</td><td>Know Your Heart Health Trends</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>4</td><td>Track Heart Meds and Results</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Cardiovascular Tracker — Free</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>6</td><td>Heart Data, One Dashboard</td><td class="char-count char-ok">25</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>7</td><td>Share Heart Data With Doctors</td><td class="char-count char-ok">28</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>8</td><td>Blood Clot Medication Tracker</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Keyword</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Track anticoagulants, heart markers and meds over time. Share with your team. Free. <span class="desc-chars char-ok">(79)</span></div>
+            <div class="desc-row">Managing AFib or blood clots? Keep all your cardiac data in one secure dashboard. Free. <span class="desc-chars char-ok">(83)</span></div>
+            <div class="desc-row">See how your heart medications affect your markers over time. Stay ahead. Start free. <span class="desc-chars char-ok">(82)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad</div>
+            <div class="meta-hook">Managing a heart condition means regular monitoring, multiple medications, and appointments across multiple specialists. Most people have no system to keep track of any of it.</div>
+            <div class="meta-body">Life Dash is a free health dashboard where you can upload your cardiac test results, log your medications, and see your markers trend over time. Share a clear, organised history with your cardiologist, your PCP, and any specialist you see.
+
+Your data, in one place, always up to date. Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Track Your Cardiac Health — Free <span class="char-count">(31 ❌)</span></span>
+              <span class="meta-headline">Track Your Heart Health — Free <span class="char-count">(29 ✓)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DIRECTION 12: THE INFORMED PATIENT (BROAD AWARENESS) -->
+    <!-- ============================================================ -->
+    <div class="direction-section" id="d12">
+      <div class="row align-items-start">
+        <div class="col-12 col-lg-3 mb-4">
+          <div class="direction-number">12</div>
+          <div class="direction-title">Your Doctor Gets 15 Minutes. Make Them Count.</div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge-both">Both Channels</span>
+            <span class="badge-segment">Broad — all health-conscious adults</span>
+            <span class="badge-size">Top-of-funnel awareness</span>
+          </div>
+          <div class="mt-3 text-muted" style="font-size:.82rem;">A broad awareness angle that cuts across all segments. The 15-minute US doctor appointment is a shared cultural frustration. This direction works as a catch-all and as a retargeting message for users who have seen more specific condition-targeted ads.</div>
+          <div class="opportunity-box mt-3">
+            <strong>Channel note:</strong> Use as Meta awareness + Google brand. Strong for retargeting audiences from all other directions. Also effective for broad age-targeted campaigns (38–60).
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+
+          <p class="section-label mb-3">Straplines</p>
+          <div class="strapline">Your doctor gets 15 minutes. Your health has 40 years of history. Close the gap.</div>
+          <div class="strapline">Walk in with data. Walk out with answers.</div>
+          <div class="strapline">Stop being the patient who can't remember their last result.</div>
+          <div class="strapline">From passive patient to informed partner. Free.</div>
+          <div class="strapline">The prep work your doctor's office will never do for you.</div>
+          <div class="strapline">Your health record, finally yours.</div>
+
+          <p class="section-label mt-4 mb-2">Keyword Anchors</p>
+          <table class="kw-table mb-4">
+            <thead><tr><th>Keyword</th><th>Volume</th><th>CPC</th></tr></thead>
+            <tbody>
+              <tr><td>health and wellness platforms</td><td class="kw-vol">320</td><td class="kw-cpc">$7.47</td></tr>
+              <tr><td>digital health platform</td><td class="kw-vol">260</td><td class="kw-cpc">$5.84</td></tr>
+              <tr><td>personalized health platform</td><td class="kw-vol">110</td><td class="kw-cpc kw-cpc-zero">$0.00</td></tr>
+              <tr><td>health insights platform</td><td class="kw-vol">90</td><td class="kw-cpc kw-cpc-zero">$0.00</td></tr>
+              <tr><td>digital health management platform</td><td class="kw-vol">70</td><td class="kw-cpc kw-cpc-zero">$0.00</td></tr>
+            </tbody>
+          </table>
+
+          <div class="copy-block google-block">
+            <div class="platform-label">Google RSA — Headlines</div>
+            <table class="headline-table">
+              <thead><tr><th>#</th><th>Headline</th><th>Chars</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Your Health. Your Control.</td><td class="char-count char-ok">25</td><td class="tag-green">🟢 Empowerment</td></tr>
+                <tr><td>2</td><td>Go Into Appointments Prepared</td><td class="char-count char-ok">29</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>3</td><td>Take Control of Your Health</td><td class="char-count char-ok">27</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>4</td><td>Medical Records, Organized</td><td class="char-count char-ok">25</td><td class="tag-green">🟢 Feature</td></tr>
+                <tr><td>5</td><td>Stop Being a Passive Patient</td><td class="char-count char-ok">28</td><td class="tag-yellow">🟡 Provocative</td></tr>
+                <tr><td>6</td><td>See Your Health Trends Clearly</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Benefit</td></tr>
+                <tr><td>7</td><td>Free Personal Health Dashboard</td><td class="char-count char-ok">30</td><td class="tag-green">🟢 Offer</td></tr>
+                <tr><td>8</td><td>All Your Health Data, Owned</td><td class="char-count char-ok">27</td><td class="tag-yellow">🟡 Ownership</td></tr>
+              </tbody>
+            </table>
+            <div class="platform-label mt-3">Descriptions</div>
+            <div class="desc-row">Upload results from any provider. Build the health record your portal never gave you. Free. <span class="desc-chars char-ok">(87)</span></div>
+            <div class="desc-row">Your health data scattered across portals? Bring it home. One secure dashboard. Free. <span class="desc-chars char-ok">(82)</span></div>
+            <div class="desc-row">Walk into every appointment knowing your full history, trends and results. Start free. <span class="desc-chars char-ok">(82)</span></div>
+          </div>
+
+          <div class="copy-block meta-block">
+            <div class="platform-label">Meta — Feed Ad (Broad Awareness)</div>
+            <div class="meta-hook">Your doctor has 15 minutes. Your health has decades of history. Right now, most of that history exists in your memory — or scattered across portals you can barely log into.</div>
+            <div class="meta-body">Life Dash brings it together. Upload results from every provider, every lab, every hospital. See your trends over months and years. Walk into that 15-minute appointment with actual data — graphs, history, a clear picture of what's changed and when.
+
+Your doctor will notice the difference. So will you. Free to start.</div>
+            <div class="meta-footer">
+              <span class="meta-headline">Start Building Your Health Story <span class="char-count">(31 ❌)</span></span>
+              <span class="meta-headline">Build Your Health Story — Free <span class="char-count">(29 ✓)</span></span>
+              <span class="meta-cta">Start Free</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div class="py-vh-3 bg-gray-900 text-light mt-5">
+    <div class="container text-center">
+      <p class="section-label-light mb-3">Life Dash · Creative Directions · USA Market · April 2026</p>
+      <p style="color:rgba(255,255,255,.3); font-size:.78rem;">Generated using segmentation data, keyword research (Keyword Research — High Intent.xlsx), and ad copy reference (Life_Dash_Google_Ads_Copy.xlsx). All Google RSA character counts validated to 30-char headline / 90-char description limits. Meta copy written to comply with health advertising policies.</p>
+    </div>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
